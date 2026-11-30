@@ -12,8 +12,8 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         
         :root {
-            --primary: #6d28d9;
-            --primary-dark: #5b21b6;
+            --primary: #bd8100;
+            --primary-dark: #946400;
         }
         
         * {
@@ -801,48 +801,112 @@
                 grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
                 gap: 8px;
             }
-            
-            .product-image {
-                height: 110px;
-            }
-            
             .modal-content {
                 padding: 16px;
             }
         }
+
+        /* ===== Tema marketplace (amarillo y blanco) ===== */
+        :root { --accent: #ff6a00; --ink: #1f1a0d; --line: #f0e6c8; }
+        body { background: #f6f3ea; color: var(--ink); }
+        .text-purple-600 { color: var(--primary-dark) !important; }
+        .bg-purple-600 { background-color: var(--primary) !important; }
+        .hover\:bg-purple-700:hover { background-color: var(--primary-dark) !important; }
+        .image-carousel img.active { border-color: var(--primary); }
+        .time-option.selected, .map-btn, .map-footer-btn { background: var(--primary); }
+        .map-btn:hover, .map-footer-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        .location-preview-change, .map-instructions, .control-btn:hover, .invoice-logo { color: var(--primary-dark); }
+        .invoice-header { border-color: var(--primary); }
+        .btn-primary, .buy-btn { background: linear-gradient(135deg, #ffd23f, #f5a800); color: #3a2a00; }
+
+        .shop { max-width: 1200px; margin: 0 auto; }
+        .shop-top { position: sticky; top: 0; z-index: 50; background: linear-gradient(135deg, #ffd23f 0%, #f5a800 100%); box-shadow: 0 2px 10px rgba(120, 80, 0, .18); }
+        .shop-top-inner { max-width: 1200px; margin: 0 auto; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+        .shop-back, .shop-cart { width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.55); color: #3a2a00; border: 0; position: relative; font-size: 17px; }
+        .tt-shop-contact { width: 36px; height: 36px; text-decoration: none; }
+        .tt-shop-contact svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .shop-cart .badge { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+        .shop-search { flex: 1; display: flex; background: #fff; border-radius: 40px; border: 2px solid #3a2a00; overflow: hidden; }
+        .shop-search .search-input { border: 0; border-radius: 0; background-image: none; padding: 10px 14px; flex: 1; min-width: 0; font-size: 14px; }
+        .shop-search .search-input:focus { box-shadow: none; }
+        .shop-search i { align-self: center; padding: 0 14px; color: #3a2a00; }
+        .shop-strip { max-width: 1200px; margin: 0 auto; padding: 0 12px 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; color: #3a2a00; font-size: 12px; }
+        .shop-strip .wallet { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.65); border-radius: 40px; padding: 6px 14px; font-weight: 600; }
+        .shop-strip .wallet b { font-size: 15px; }
+        .shop-perks { display: flex; gap: 14px; font-weight: 600; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+        .shop-perks i { margin-right: 4px; }
+
+        .category-filters { position: sticky; top: 112px; z-index: 40; max-width: 100%; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+        .category-btn { border: 0; background: #f6f3ea; color: #5c4a14; font-weight: 600; padding: 7px 16px; }
+        .category-btn:hover { background: #ffeeb0; color: #3a2a00; border: 0; }
+        .category-btn.active { background: #ffd23f; color: #3a2a00; box-shadow: inset 0 -2px 0 #f5a800; border: 0; }
+
+        .products-container { max-width: 1200px; margin: 0 auto; padding: 12px; }
+        .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+        @media (min-width: 960px) { .products-grid { grid-template-columns: repeat(5, 1fr); } }
+        .product-card { border: 1px solid var(--line); border-radius: 10px; box-shadow: none; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(120, 80, 0, .14); border-color: #ffd23f; }
+        .product-card .p-2 { padding: 0; display: flex; flex-direction: column; flex: 1; }
+        .product-card .relative { margin: 0; }
+        .product-image { height: auto; aspect-ratio: 1 / 1; border-radius: 0 !important; background: #faf7ec; }
+        .product-info { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+        .product-title { font-size: 13px; font-weight: 500; line-height: 1.35; height: 2.7em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; color: var(--ink); }
+        .product-price { color: var(--accent); font-size: 18px; font-weight: 800; }
+        .product-price small { font-size: 11px; font-weight: 700; margin-right: 2px; }
+        .product-meta { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #7a6a3a; }
+        .product-actions { margin-top: auto; }
+        .product-actions .buy-btn { width: 100%; padding: 8px; border-radius: 40px; font-size: 12px; font-weight: 700; }
+        .stock-badge { position: absolute; top: 8px; left: 8px; right: auto !important; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+        .modal-content { border-radius: 16px; }
+        .modal-content h3 { color: var(--ink); }
+        #cart-modal .modal-content { max-width: 440px; }
+        .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        .cart-controls { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .cart-controls button { border: 0; border-radius: 6px; background: #fff1bd; padding: 4px 9px; color: #3a2a00; }
+        .cart-total { font-weight: 800; text-align: right; padding: 12px 0; color: var(--accent); font-size: 18px; }
+
+        @media (max-width: 480px) {
+            .shop-perks { display: none; }
+            .category-filters { top: 108px; }
+            .product-title { font-size: 12px; }
+            .product-price { font-size: 16px; }
+        }
     </style>
+<script src="js/module-theme.js" data-module="Tienda"></script>
 </head>
 <body>
     <!-- Versión Mobile -->
-    <div class="mobile-only">
-        <div class="mobile-header">
-            <div class="mobile-header-title">Tienda TokTok</div>
-            <a href="dashboard.html" class="text-purple-600">
-                <i class="fas fa-arrow-left"></i>
-            </a>
-        </div>
-        
-        <!-- Mostrar saldo disponible -->
-        <div class="balance-display">
-            <div>
-                <div class="balance-label">Saldo disponible</div>
-                <div id="current-balance" class="balance-amount">Cargando...</div>
+    <div class="shop">
+        <header class="shop-top">
+            <div class="shop-top-inner">
+                <a href="dashboard.html" class="shop-back" aria-label="Volver"><i class="fas fa-arrow-left"></i></a>
+                <div class="shop-search">
+                    <input type="text" id="product-search" class="search-input" placeholder="Buscar productos en TokTok..." aria-label="Buscar productos">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button id="open-cart" type="button" class="shop-cart" aria-label="Abrir carrito">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="badge">0</span>
+                </button>
             </div>
-            <i class="fas fa-wallet text-white text-lg"></i>
-        </div>
-        
-        <!-- Barra de búsqueda -->
-        <div class="search-container">
-            <input type="text" id="product-search" class="search-input" placeholder="Buscar productos...">
-        </div>
+            <div class="shop-strip">
+                <div class="wallet">
+                    <i class="fas fa-wallet"></i>
+                    <span>Saldo</span>
+                    <b id="current-balance">Cargando...</b>
+                </div>
+                <div class="shop-perks">
+                    <span><i class="fas fa-truck"></i>Entrega a tu ubicación</span>
+                    <span><i class="fas fa-shield-alt"></i>Pago con saldo TokTok</span>
+                </div>
+            </div>
+        </header>
         
         <!-- Filtros de categorías -->
-        <div class="category-filters">
+        <div class="category-filters" id="category-filters">
             <button class="category-btn active" data-category="all">Todos</button>
-            <button class="category-btn" data-category="Electrónica">Electrónica</button>
-            <button class="category-btn" data-category="Ropa">Ropa</button>
-            <button class="category-btn" data-category="Libros">Libros</button>
-            <button class="category-btn" data-category="Hogar">Hogar</button>
         </div>
         
         <!-- Lista de productos -->
@@ -904,6 +968,21 @@
                 <div id="total-price" class="text-xl font-bold text-purple-600"></div>
             </div>
             
+            <button id="add-to-cart" class="btn-primary" type="button">
+                <i class="fas fa-shopping-cart mr-2"></i> Añadir al carrito
+            </button>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-semibold">Tu carrito</h3>
+                <button id="close-cart" type="button" aria-label="Cerrar carrito"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="cart-items"></div>
+            <div id="cart-total" class="cart-total"></div>
+
             <!-- Sección de entrega -->
             <div class="delivery-section">
                 <div class="section-title">
@@ -968,7 +1047,7 @@
             
             <button id="buy-product-btn" class="btn-primary" disabled>
                 <i class="fas fa-shopping-cart mr-2"></i>
-                Comprar ahora
+                Confirmar pedido
             </button>
         </div>
     </div>
@@ -1093,13 +1172,9 @@
         // ============================================
         const supabaseUrl = 'https://fmhjuisoibynjgfrqvgj.supabase.co';
         const supabaseKey = 'sb_publishable_M7yramCIWbPyxnH3xwJNEQ_p77ModBz';
-        window.supabase = supabase.createClient(supabaseUrl, supabaseKey);
-
-        // ============================================
-        // CONFIGURACIÓN DE TELEGRAM
-        // ============================================
-        const TELEGRAM_BOT_TOKEN = '7596286871:AAGFe3sHy-GhykyM_xsFwDU8qrt6SWXSWHY';
-        const TELEGRAM_CHAT_ID = '-5155315945';
+        window.supabase = supabase.createClient(supabaseUrl, supabaseKey, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+        });
 
         // ============================================
         // VARIABLES GLOBALES
@@ -1115,6 +1190,10 @@
         let currentCategory = 'all';
         let productSearchTimer = null;
         let productsRequestId = 0;
+        let cart = [];
+        let cartProducts = [];
+        let orderId = null;
+        let orderPending = false;
 
         // Variables para el mapa
         let fullscreenMap = null;
@@ -1130,6 +1209,9 @@
             return 'Bs ' + parseFloat(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         };
 
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
         const showToast = (message, type = 'success') => {
             document.querySelectorAll('.toast').forEach(el => el.remove());
             
@@ -1142,6 +1224,11 @@
                 toast.remove();
             }, 4000);
         };
+
+        const databaseErrorMessage = error =>
+            error && (error.code === 'PGRST205' || error.code === '42P01')
+                ? 'Faltan las tablas de la tienda. Ejecuta tienda.sql en Supabase.'
+                : `Error de base de datos: ${error?.message || 'consulta fallida'}`;
 
         const getProductImages = (product) => {
             if (product.images_urls && product.images_urls.trim()) {
@@ -1156,56 +1243,6 @@
         const generateGoogleMapsLink = (lat, lng, label = 'Ubicación de entrega') => {
             const encodedLabel = encodeURIComponent(label);
             return `https://www.google.com/maps?q=${lat},${lng}&label=${encodedLabel}`;
-        };
-
-        // ============================================
-        // FUNCIÓN PARA ENVIAR MENSAJE A TELEGRAM (SIN TOAST)
-        // ============================================
-        const sendTelegramMessage = async (message) => {
-            try {
-                console.log('📤 Enviando mensaje a Telegram...');
-                
-                if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN.length < 10) {
-                    console.error('❌ Token de Telegram inválido');
-                    return false;
-                }
-
-                const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-
-                if (!message || message.trim().length === 0) {
-                    console.error('❌ Mensaje vacío');
-                    return false;
-                }
-
-                const payload = {
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text: message,
-                    parse_mode: 'HTML',
-                    disable_web_page_preview: true
-                };
-
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                const data = await response.json();
-
-                if (!response.ok || !data.ok) {
-                    console.error('❌ Error de Telegram:', data.description || 'Error desconocido');
-                    return false;
-                }
-
-                console.log('✅ Mensaje enviado a Telegram');
-                return true;
-
-            } catch (error) {
-                console.error('❌ Error enviando mensaje a Telegram:', error);
-                return false;
-            }
         };
 
         // ============================================
@@ -1442,6 +1479,14 @@
         // ============================================
         // FUNCIONES DE PRODUCTOS
         // ============================================
+        async function loadCategories() {
+            const { data, error } = await window.supabase.from('product_categories').select('id, name').order('name');
+            if (error) throw error;
+            const container = document.getElementById('category-filters');
+            container.innerHTML = '<button class="category-btn active" data-category="all">Todos</button>' +
+                data.map(category => `<button class="category-btn" data-category="${escapeHtml(category.id)}">${escapeHtml(category.name)}</button>`).join('');
+        }
+
         async function loadProducts(searchTerm = '', category = 'all') {
             const requestId = ++productsRequestId;
             try {
@@ -1450,12 +1495,13 @@
                     .select('*')
                     .eq('is_active', true);
 
-                if (searchTerm) {
-                    query = query.or(`name.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%`);
+                if (searchTerm.trim()) {
+                    const term = searchTerm.trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+                    query = query.or(`name.ilike."%${term}%",description.ilike."%${term}%"`);
                 }
 
                 if (category !== 'all') {
-                    query = query.eq('category', category);
+                    query = query.eq('category_id', category);
                 }
 
                 query = query.order('created_at', { ascending: false });
@@ -1470,7 +1516,7 @@
             } catch (error) {
                 if (requestId !== productsRequestId) return;
                 console.error('Error loading products:', error);
-                showToast('Error al cargar productos', 'error');
+                showToast(databaseErrorMessage(error), 'error');
             }
         }
 
@@ -1496,26 +1542,28 @@
                 const firstImage = images[0];
 
                 return `
-                    <div class="product-card" data-product-id="${product.id}">
+                    <div class="product-card" data-product-id="${escapeHtml(product.id)}">
                         <div class="p-2">
-                            <div class="relative mb-2">
-                                <img src="${firstImage}" 
-                                     alt="${product.name}" 
-                                     class="product-image rounded-lg"
+                            <div class="relative">
+                                <img src="${escapeHtml(firstImage)}" 
+                                     alt="${escapeHtml(product.name)}" 
+                                     class="product-image"
                                      loading="lazy">
-                                <span class="stock-badge ${stockClass} absolute top-1 right-1">
-                                    ${stockText}
-                                </span>
+                                <span class="stock-badge ${stockClass}">${stockText}</span>
                             </div>
-                            <h3 class="font-semibold text-gray-800 mb-1 text-xs truncate product-name">${product.name}</h3>
-                            <p class="text-xs text-gray-600 mb-2 product-description">${product.description || 'Sin descripción'}</p>
-                            <div class="flex justify-between items-center">
-                                <div class="product-price text-sm">${formatCurrency(product.price)}</div>
-                                <button class="buy-btn ${product.stock === 0 ? 'opacity-50 cursor-not-allowed' : ''}"
-                                        ${product.stock === 0 ? 'disabled' : ''}
-                                        data-product-id="${product.id}">
-                                    ${product.stock === 0 ? 'Agotado' : 'Comprar'}
-                                </button>
+                            <div class="product-info">
+                                <h3 class="product-title">${escapeHtml(product.name)}</h3>
+                                <div class="product-price"><small>Bs</small>${Number(product.price).toFixed(2)}</div>
+                                <div class="product-meta">
+                                    <span><i class="fas fa-box-open"></i> Stock: ${product.stock}</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="buy-btn ${product.stock === 0 ? 'opacity-50 cursor-not-allowed' : ''}"
+                                            ${product.stock === 0 ? 'disabled' : ''}
+                                            data-product-id="${escapeHtml(product.id)}">
+                                        ${product.stock === 0 ? 'Agotado' : '<i class="fas fa-cart-plus"></i> Añadir'}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1550,18 +1598,6 @@
         function openProductDetail(product) {
             currentProduct = product;
             selectedQuantity = 1;
-            selectedDeliveryTime = null;
-
-            document.querySelectorAll('.time-option').forEach(option => {
-                option.classList.remove('selected');
-            });
-
-            selectedLocationCoords = null;
-            selectedLocationName = '';
-            updateLocationPreview();
-
-            document.getElementById('delivery-address').value = '';
-            document.getElementById('delivery-notes').value = '';
 
             document.getElementById('product-detail-title').textContent = product.name;
             document.getElementById('product-detail-description').textContent = product.description || 'Sin descripción';
@@ -1580,7 +1616,7 @@
                 mainImg.alt = product.name;
 
                 carouselContainer.innerHTML = images.map((img, index) => `
-                    <img src="${img}" data-index="${index}" class="${index === 0 ? 'active' : ''}" alt="Imagen ${index + 1}" loading="lazy">
+                    <img src="${escapeHtml(img)}" data-index="${index}" class="${index === 0 ? 'active' : ''}" alt="Imagen ${index + 1}" loading="lazy">
                 `).join('');
 
                 document.querySelectorAll('#image-carousel img').forEach(img => {
@@ -1598,7 +1634,6 @@
             }
 
             updateQuantityUI();
-            updateBuyButton();
 
             openModal('product-detail-modal');
         }
@@ -1611,6 +1646,7 @@
 
             decreaseBtn.disabled = selectedQuantity <= 1;
             increaseBtn.disabled = selectedQuantity >= currentProduct.stock;
+            document.getElementById('add-to-cart').disabled = currentProduct.stock < 1 || orderPending;
 
             const totalPrice = selectedQuantity * currentProduct.price;
             document.getElementById('total-price').textContent = formatCurrency(totalPrice);
@@ -1619,17 +1655,23 @@
         function updateBuyButton() {
             const buyBtn = document.getElementById('buy-product-btn');
             const deliveryAddress = document.getElementById('delivery-address').value.trim();
-
-            const hasStock = currentProduct && currentProduct.stock >= selectedQuantity;
+            const hasStock = cart.length > 0 && cart.every(item => {
+                const product = cartProducts.find(p => p.id === item.id);
+                return product && product.is_active && product.stock >= item.quantity;
+            });
             const hasLocation = selectedLocationCoords !== null;
             const hasAddress = deliveryAddress.length > 3;
             const hasDeliveryTime = selectedDeliveryTime !== null;
-            const totalPrice = currentProduct ? selectedQuantity * currentProduct.price : 0;
-            const hasBalance = currentBalance >= totalPrice;
-
-            if (!currentProduct) {
+            const totalPrice = cartTotal();
+            const hasBalance = Number.isFinite(currentBalance) && currentBalance >= totalPrice;
+            if (!cart.length) {
                 buyBtn.disabled = true;
-                buyBtn.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>Selecciona un producto';
+                buyBtn.textContent = 'Tu carrito está vacío';
+                return;
+            }
+            if (orderPending) {
+                buyBtn.disabled = !hasLocation || !hasAddress || !hasDeliveryTime;
+                buyBtn.textContent = buyBtn.disabled ? 'Completa los datos para verificar el pedido' : 'Verificar pedido pendiente';
                 return;
             }
 
@@ -1646,28 +1688,82 @@
             } else if (!hasBalance) {
                 buyBtn.innerHTML = '<i class="fas fa-wallet mr-2"></i>Saldo insuficiente';
             } else {
-                buyBtn.innerHTML = '<i class="fas fa-shopping-cart mr-2"></i>Comprar ahora';
+                buyBtn.innerHTML = '<i class="fas fa-shopping-cart mr-2"></i>Confirmar pedido';
             }
+        }
+
+        const cartKey = () => `toktok-cart-${currentUser.id}`;
+        const cartTotal = () => cart.reduce((total, item) => {
+            const product = cartProducts.find(p => p.id === item.id);
+            return total + (product ? Math.round(Number(product.price) * 100) * item.quantity : 0);
+        }, 0) / 100;
+
+        function saveCart() {
+            localStorage.setItem(cartKey(), JSON.stringify({ cart, orderId, orderPending }));
+        }
+
+        function loadCart() {
+            const saved = localStorage.getItem(cartKey());
+            if (!saved) return;
+            const state = JSON.parse(saved);
+            if (!Array.isArray(state.cart) || state.cart.some(item =>
+                typeof item.id !== 'string' || !Number.isInteger(item.quantity) || item.quantity < 1)) {
+                throw new Error('El carrito guardado no es válido');
+            }
+            cart = state.cart;
+            orderId = state.orderId || null;
+            orderPending = state.orderPending === true && !!orderId;
+        }
+
+        async function refreshCart() {
+            if (!cart.length) {
+                cartProducts = [];
+            } else {
+                const { data, error } = await window.supabase.from('products').select('*').in('id', cart.map(item => item.id));
+                if (error) throw error;
+                cartProducts = data || [];
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-items').innerHTML = cart.length ? cart.map(item => {
+                const product = cartProducts.find(p => p.id === item.id);
+                const name = product ? product.name : 'Producto no disponible';
+                const price = product ? formatCurrency(product.price) : '';
+                const warning = !product || !product.is_active || product.stock < item.quantity ? '<div class="text-red-600 text-xs">No disponible o stock insuficiente</div>' : '';
+                return `<div class="cart-item"><div><strong>${escapeHtml(name)}</strong><div>${price}</div>${warning}</div>
+                    <div class="cart-controls">
+                        <button type="button" data-cart-action="decrease" data-id="${escapeHtml(item.id)}" ${orderPending ? 'disabled' : ''} aria-label="Reducir cantidad">−</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" data-cart-action="increase" data-id="${escapeHtml(item.id)}" ${orderPending ? 'disabled' : ''} aria-label="Aumentar cantidad">+</button>
+                        <button type="button" data-cart-action="remove" data-id="${escapeHtml(item.id)}" ${orderPending ? 'disabled' : ''} aria-label="Eliminar producto"><i class="fas fa-trash"></i></button>
+                    </div></div>`;
+            }).join('') : '<p class="text-gray-500">Tu carrito está vacío.</p>';
+            document.getElementById('cart-total').textContent = `Total: ${formatCurrency(cartTotal())}`;
+            updateBuyButton();
+        }
+
+        function addToCart() {
+            if (orderPending) return showToast('Resuelve primero la compra pendiente.', 'error');
+            const item = cart.find(entry => entry.id === currentProduct.id);
+            if ((item ? item.quantity : 0) + selectedQuantity > currentProduct.stock) {
+                return showToast('La cantidad supera el stock disponible.', 'error');
+            }
+            if (item) item.quantity += selectedQuantity;
+            else cart.push({ id: currentProduct.id, quantity: selectedQuantity });
+            cartProducts = cartProducts.filter(product => product.id !== currentProduct.id);
+            cartProducts.push(currentProduct);
+            saveCart();
+            renderCart();
+            closeModal('product-detail-modal');
+            showToast('Producto añadido al carrito');
         }
 
         // ============================================
         // FUNCIONES DE USUARIO Y BALANCE
         // ============================================
-        const loadUserProfile = async (userId) => {
-            const { data, error } = await window.supabase
-                .from('user_profiles')
-                .select('*')
-                .eq('id', userId)
-                .single();
-
-            if (error && error.code !== 'PGRST116') {
-                console.error('Error loading profile:', error);
-                return null;
-            }
-
-            return data;
-        };
-
         const calculateBalance = async (userId) => {
             const { data, error } = await window.supabase
                 .from('transacciones')
@@ -1675,10 +1771,7 @@
                 .eq('usuario_id', userId)
                 .eq('estado', 'completado');
 
-            if (error) {
-                console.error('Error calculating balance:', error);
-                return 0;
-            }
+            if (error) throw error;
 
             let balance = 0;
             data.forEach(transaction => {
@@ -1686,101 +1779,6 @@
             });
 
             return balance;
-        };
-
-        const createTransaction = async (userId, amount, type, description = '', metadata = {}) => {
-            const { data, error } = await window.supabase
-                .from('transacciones')
-                .insert([
-                    {
-                        usuario_id: userId,
-                        monto: amount,
-                        tipo: { deposit:'deposito', withdrawal:'retiro', transfer:'transferencia', recharge:'recarga' }[type] || type,
-                        descripcion: description,
-                        metadata,
-                        estado: 'completado'
-                    }
-                ])
-                .select()
-                .single();
-
-            if (error) {
-                console.error('Error creating transaction:', error);
-                return null;
-            }
-
-            return data;
-        };
-
-        // ============================================
-        // FUNCIÓN PARA ACTUALIZAR STOCK
-        // ============================================
-        const updateProductStock = async (productId, quantityToReduce) => {
-            try {
-                const { data: productData, error: fetchError } = await window.supabase
-                    .from('products')
-                    .select('stock')
-                    .eq('id', productId)
-                    .single();
-
-                if (fetchError) throw fetchError;
-
-                const newStock = productData.stock - quantityToReduce;
-
-                if (newStock < 0) {
-                    throw new Error('Stock insuficiente');
-                }
-
-                const { error: updateError } = await window.supabase
-                    .from('products')
-                    .update({
-                        stock: newStock,
-                        updated_at: new Date().toISOString()
-                    })
-                    .eq('id', productId);
-
-                if (updateError) throw updateError;
-
-                return newStock;
-            } catch (error) {
-                console.error('Error actualizando stock:', error);
-                throw error;
-            }
-        };
-
-        // ============================================
-        // FUNCIÓN PARA CREAR COMPRA
-        // ============================================
-        const createProductPurchase = async (purchaseData) => {
-            try {
-                const insertData = {
-                    user_id: purchaseData.user_id,
-                    product_id: purchaseData.product_id,
-                    quantity: purchaseData.quantity,
-                    unit_price: purchaseData.unit_price,
-                    total_price: purchaseData.total_price,
-                    transaction_id: purchaseData.transaction_id,
-                    status: purchaseData.status || 'completed',
-                    delivery_address: purchaseData.delivery_address || null,
-                    delivery_notes: purchaseData.delivery_notes || null
-                };
-
-                const { data, error } = await window.supabase
-                    .from('product_purchases')
-                    .insert([insertData])
-                    .select()
-                    .single();
-
-                if (error) {
-                    console.error('Error de Supabase:', error);
-                    throw error;
-                }
-
-                return data;
-            } catch (error) {
-                console.error('Error creating product purchase:', error);
-                throw error;
-            }
         };
 
         // ============================================
@@ -1792,7 +1790,7 @@
                 return;
             }
 
-            const invoiceId = 'PUR-' + Date.now().toString().slice(-8);
+            const invoiceId = purchaseData.transaction.id;
 
             let gmapsLinkHtml = '';
             if (purchaseData.coordinates) {
@@ -1830,7 +1828,7 @@
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
                         <span class="invoice-label" style="font-size: 7px;">Producto:</span>
-                        <span class="invoice-value" style="font-size: 7px;">${purchaseData.product_name}</span>
+                        <span class="invoice-value" style="font-size: 7px;">${escapeHtml(purchaseData.product_name)}</span>
                     </div>
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
@@ -1839,23 +1837,18 @@
                     </div>
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
-                        <span class="invoice-label" style="font-size: 7px;">Precio unitario:</span>
-                        <span class="invoice-value" style="font-size: 7px;">${formatCurrency(purchaseData.unit_price)}</span>
-                    </div>
-
-                    <div class="invoice-section" style="margin-bottom: 2px;">
                         <span class="invoice-label" style="font-size: 7px;">Usuario:</span>
-                        <span class="invoice-value" style="font-size: 7px;">${userProfile?.full_name || currentUser?.email || 'Usuario'}</span>
+                        <span class="invoice-value" style="font-size: 7px;">${escapeHtml(userProfile?.full_name || currentUser?.email || 'Usuario')}</span>
                     </div>
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
                         <span class="invoice-label" style="font-size: 7px;">Dirección:</span>
-                        <span class="invoice-value" style="font-size: 6px;">${purchaseData.delivery_address || 'No especificado'}</span>
+                        <span class="invoice-value" style="font-size: 6px;">${escapeHtml(purchaseData.delivery_address || 'No especificado')}</span>
                     </div>
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
                         <span class="invoice-label" style="font-size: 7px;">Hora entrega:</span>
-                        <span class="invoice-value" style="font-size: 6px;">${purchaseData.delivery_time || 'Por definir'}</span>
+                        <span class="invoice-value" style="font-size: 6px;">${escapeHtml(purchaseData.delivery_time || 'Por definir')}</span>
                     </div>
 
                     <div class="invoice-section" style="margin-bottom: 2px;">
@@ -1869,7 +1862,7 @@
                     ${purchaseData.delivery_notes ? `
                     <div class="invoice-section" style="margin-bottom: 2px;">
                         <span class="invoice-label" style="font-size: 7px;">Notas:</span>
-                        <span class="invoice-value" style="font-size: 6px;">${purchaseData.delivery_notes}</span>
+                        <span class="invoice-value" style="font-size: 6px;">${escapeHtml(purchaseData.delivery_notes)}</span>
                     </div>
                     ` : ''}
 
@@ -1993,179 +1986,114 @@
             const confirmBtn = document.getElementById('confirm-purchase');
             const confirmText = document.getElementById('confirm-purchase-text');
             const confirmSpinner = document.getElementById('confirm-purchase-spinner');
-
             confirmBtn.disabled = true;
             confirmText.textContent = 'Procesando...';
             confirmSpinner.classList.remove('hidden');
 
             try {
-                if (!currentProduct) {
-                    throw new Error('No hay producto seleccionado');
-                }
-
-                const totalPrice = selectedQuantity * currentProduct.price;
+                if (!cart.length) throw new Error('Tu carrito está vacío');
                 const deliveryAddress = document.getElementById('delivery-address').value.trim();
                 const notes = document.getElementById('delivery-notes').value.trim();
-
-                if (!deliveryAddress) {
-                    throw new Error('Debes ingresar la dirección de entrega');
+                if (deliveryAddress.length <= 3 || !selectedDeliveryTime || !selectedLocationCoords) {
+                    throw new Error('Completa la dirección, ubicación y hora de entrega');
                 }
-
-                if (!selectedDeliveryTime) {
-                    throw new Error('Debes seleccionar una hora de entrega');
-                }
-
-                if (!selectedLocationCoords) {
-                    throw new Error('Debes seleccionar una ubicación en el mapa');
-                }
-
-                if (currentBalance < totalPrice) {
-                    throw new Error(`Saldo insuficiente. Necesitas ${formatCurrency(totalPrice)}`);
-                }
-
-                let deliveryTimeText = '';
                 const selectedTimeOption = document.querySelector('.time-option.selected');
-                if (selectedTimeOption) {
-                    const timeLabel = selectedTimeOption.querySelector('.time-label').textContent;
-                    const timeValue = selectedTimeOption.querySelector('.time-value').textContent;
-                    deliveryTimeText = `${timeLabel} (${timeValue})`;
-                }
-
+                const deliveryTimeText = `${selectedTimeOption.querySelector('.time-label').textContent} (${selectedTimeOption.querySelector('.time-value').textContent})`;
                 const coordinates = `${selectedLocationCoords[0].toFixed(6)}, ${selectedLocationCoords[1].toFixed(6)}`;
-
-                // 1. ACTUALIZAR STOCK
-                await updateProductStock(currentProduct.id, selectedQuantity);
-
-                // 2. CREAR TRANSACCIÓN
-                const transaction = await createTransaction(
-                    currentUser.id,
-                    totalPrice,
-                    'withdrawal',
-                    `Compra: ${selectedQuantity} x ${currentProduct.name}`,
-                    {
-                        product_id: currentProduct.id,
-                        product_name: currentProduct.name,
-                        quantity: selectedQuantity
-                    }
-                );
-
-                if (!transaction) {
-                    await updateProductStock(currentProduct.id, -selectedQuantity);
-                    throw new Error('Error al crear la transacción');
-                }
-
-                // 3. CREAR REGISTRO DE COMPRA
-                const purchase = await createProductPurchase({
-                    user_id: currentUser.id,
-                    product_id: currentProduct.id,
-                    quantity: selectedQuantity,
-                    unit_price: currentProduct.price,
-                    total_price: totalPrice,
-                    transaction_id: transaction.id,
-                    status: 'completed',
-                    delivery_address: deliveryAddress,
-                    delivery_notes: notes
+                if (!orderId) orderId = crypto.randomUUID();
+                orderPending = true;
+                saveCart();
+                const { data: transaction, error } = await window.supabase.rpc('checkout_store', {
+                    p_order_id: orderId,
+                    p_items: cart.map(item => ({ product_id: item.id, quantity: item.quantity })),
+                    p_expected_total: cartTotal(),
+                    p_delivery: { address: deliveryAddress, time: deliveryTimeText, coordinates, notes }
                 });
-
-                if (!purchase) {
-                    await window.supabase
-                        .from('transacciones')
-                        .update({ estado: 'fallido' })
-                        .eq('id', transaction.id);
-                    await updateProductStock(currentProduct.id, -selectedQuantity);
-                    throw new Error('Error al registrar la compra');
-                }
-
-                // 4. ACTUALIZAR SALDO LOCAL
-                currentBalance -= totalPrice;
-                updateBalanceDisplay();
-
-                // 5. ENVIAR MENSAJE A TELEGRAM (SILENCIOSO - SIN TOAST)
-                const gmapsLink = generateGoogleMapsLink(
-                    selectedLocationCoords[0],
-                    selectedLocationCoords[1],
-                    deliveryAddress || 'Entrega TokTok'
-                );
-
-                const telegramMessage = `
-🛍️ <b>NUEVA COMPRA</b>
-
-📦 <b>PRODUCTO</b>
-${currentProduct.name}
-Cantidad: ${selectedQuantity}
-Total: ${formatCurrency(totalPrice)}
-
-📍 <b>ENTREGA</b>
-Dirección: ${deliveryAddress}
-Ubicación: ${selectedLocationName || 'Ubicación seleccionada'}
-Coordenadas: ${coordinates}
-<a href="${gmapsLink}">🗺️ Ver en Google Maps</a>
-Hora: ${deliveryTimeText}
-
-👤 <b>CLIENTE</b>
-${userProfile?.full_name || currentUser.email}
-Teléfono: ${userProfile?.phone || 'No especificado'}
-Email: ${currentUser.email}
-
-${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
-
-⏰ ${new Date().toLocaleString('es-ES')}
-`;
-
-                // Enviar a Telegram sin mostrar notificación al usuario
-                sendTelegramMessage(telegramMessage).then(sent => {
-                    if (sent) {
-                        console.log('✅ Notificación enviada a Telegram (silencioso)');
-                    } else {
-                        console.warn('⚠️ No se pudo enviar notificación a Telegram');
+                if (error) {
+                    if (/^[0-9A-Z]{5}$/.test(error.code || '')) {
+                        orderPending = false;
+                        orderId = null;
+                        try {
+                            saveCart();
+                        } catch (storageError) {
+                            console.error('Error guardando el carrito:', storageError);
+                            showToast('No se pudo actualizar el carrito guardado.', 'error');
+                        }
                     }
-                });
-
-                // 6. MOSTRAR ÉXITO
+                    throw error;
+                }
+                const order = transaction.metadata;
+                cart = [];
+                cartProducts = [];
+                orderPending = false;
+                orderId = null;
+                try {
+                    saveCart();
+                } catch (storageError) {
+                    console.error('Error guardando el carrito:', storageError);
+                    showToast('Compra registrada, pero no se pudo actualizar el carrito guardado.', 'error');
+                }
+                renderCart();
+                try {
+                    currentBalance = await calculateBalance(currentUser.id);
+                    updateBalanceDisplay();
+                } catch (error) {
+                    console.error('Error actualizando saldo:', error);
+                    currentBalance = NaN;
+                    document.getElementById('current-balance').textContent = 'No disponible';
+                    showToast('Compra registrada, pero no se pudo actualizar el saldo.', 'error');
+                }
                 document.getElementById('result-title').textContent = '¡Compra exitosa!';
-                document.getElementById('result-message').textContent = `Se ha descontado ${formatCurrency(totalPrice)} de tu saldo.`;
+                document.getElementById('result-message').textContent = `Se ha descontado ${formatCurrency(transaction.monto)} de tu saldo.`;
                 document.getElementById('result-icon').innerHTML = '<i class="fas fa-check-circle text-green-500 text-4xl"></i>';
-
                 closeModal('confirmation-modal');
-                closeModal('product-detail-modal');
+                closeModal('cart-modal');
                 openModal('result-modal');
-
-                // 7. MOSTRAR FACTURA
-                const purchaseData = {
-                    ...purchase,
-                    product_name: currentProduct.name,
-                    delivery_time: deliveryTimeText,
-                    delivery_address: deliveryAddress,
-                    coordinates: coordinates,
-                    transaction: transaction
-                };
-                showPurchaseInvoice(purchaseData);
-
-                // 8. RECARGAR PRODUCTOS
-                const searchTerm = document.getElementById('product-search').value;
-                await loadProducts(searchTerm, currentCategory);
-
+                showPurchaseInvoice({
+                    product_name: order.items.map(item => `${item.quantity} x ${item.name} (${formatCurrency(item.unit_price)})`).join(', '),
+                    quantity: order.items.reduce((sum, item) => sum + item.quantity, 0),
+                    total_price: transaction.monto,
+                    delivery_time: order.delivery.time,
+                    delivery_address: order.delivery.address,
+                    delivery_notes: order.delivery.notes,
+                    coordinates: order.delivery.coordinates,
+                    transaction
+                });
+                await loadProducts(document.getElementById('product-search').value, currentCategory);
             } catch (error) {
                 console.error('❌ Error en la compra:', error);
-
                 document.getElementById('result-title').textContent = 'Error';
-                document.getElementById('result-message').textContent = error.message || 'Error al procesar la compra';
+                document.getElementById('result-message').textContent = orderPending
+                    ? 'No se pudo confirmar el resultado. Reintenta el mismo pedido sin modificar el carrito.'
+                    : error.message || 'Error al procesar la compra';
                 document.getElementById('result-icon').innerHTML = '<i class="fas fa-times-circle text-red-500 text-4xl"></i>';
-
                 closeModal('confirmation-modal');
                 openModal('result-modal');
             } finally {
+                renderCart();
                 confirmBtn.disabled = false;
                 confirmText.textContent = 'Confirmar';
                 confirmSpinner.classList.add('hidden');
             }
         }
 
-        function initiatePurchase() {
-            const totalPrice = selectedQuantity * currentProduct.price;
+        async function initiatePurchase() {
+            try {
+                await refreshCart();
+                if (!orderPending) {
+                    currentBalance = await calculateBalance(currentUser.id);
+                    updateBalanceDisplay();
+                }
+                updateBuyButton();
+                if (document.getElementById('buy-product-btn').disabled && !orderPending) {
+                    return showToast('Revisa el stock, el saldo y los datos de entrega.', 'error');
+                }
+            } catch (error) {
+                console.error('Error preparando compra:', error);
+                return showToast('No se pudo comprobar el carrito y el saldo.', 'error');
+            }
             const deliveryAddress = document.getElementById('delivery-address').value.trim();
             const notes = document.getElementById('delivery-notes').value.trim();
-
             let deliveryTimeText = '';
             const selectedTimeOption = document.querySelector('.time-option.selected');
             if (selectedTimeOption) {
@@ -2189,19 +2117,22 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
 
             document.getElementById('confirmation-text').innerHTML = `
                 <div class="bg-gray-50 p-2 rounded-lg mb-2 text-sm">
-                    <strong>${currentProduct.name}</strong><br>
-                    Cantidad: ${selectedQuantity} unidades<br>
-                    Total: <strong class="text-purple-600">${formatCurrency(totalPrice)}</strong>
+                    ${orderPending ? '<strong>Verificando el pedido anterior. Se mostrará el comprobante original si ya fue procesado.</strong><br>' : ''}
+                    ${cart.map(item => {
+                        const product = cartProducts.find(p => p.id === item.id);
+                        return `<strong>${escapeHtml(product ? product.name : 'Producto no disponible')}</strong> × ${item.quantity}`;
+                    }).join('<br>')}<br>
+                    Total: <strong class="text-purple-600">${formatCurrency(cartTotal())}</strong>
                 </div>
                 <div class="text-xs">
-                    <div class="mb-1"><strong>Dirección:</strong><br>${deliveryAddress}</div>
-                    <div class="mb-1"><strong>Ubicación:</strong><br>${selectedLocationName || 'Ubicación seleccionada'}</div>
+                    <div class="mb-1"><strong>Dirección:</strong><br>${escapeHtml(deliveryAddress)}</div>
+                    <div class="mb-1"><strong>Ubicación:</strong><br>${escapeHtml(selectedLocationName || 'Ubicación seleccionada')}</div>
                     <div class="mb-1"><strong>Coordenadas:</strong><br>${coordinates}</div>
                     ${gmapsLink ? `<div class="mb-1"><a href="${gmapsLink}" target="_blank" class="text-blue-600 hover:underline text-xs">
                         <i class="fas fa-external-link-alt mr-1"></i>Abrir en Google Maps
                     </a></div>` : ''}
-                    <div class="mb-1"><strong>Hora de entrega:</strong><br>${deliveryTimeText}</div>
-                    ${notes ? `<div><strong>Notas:</strong><br>${notes}</div>` : ''}
+                    <div class="mb-1"><strong>Hora de entrega:</strong><br>${escapeHtml(deliveryTimeText)}</div>
+                    ${notes ? `<div><strong>Notas:</strong><br>${escapeHtml(notes)}</div>` : ''}
                 </div>
             `;
 
@@ -2222,7 +2153,8 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
             try {
                 console.log('🚀 Iniciando aplicación...');
 
-                const { data: { session } } = await window.supabase.auth.getSession();
+                const { data: { session }, error: sessionError } = await window.supabase.auth.getSession();
+                if (sessionError) throw sessionError;
 
                 if (!session) {
                     window.location.href = 'index.html';
@@ -2231,16 +2163,14 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
 
                 currentUser = session.user;
 
-                userProfile = await loadUserProfile(currentUser.id);
-
-                if (!userProfile) {
-                    window.location.href = 'index.html';
-                    return;
-                }
+                userProfile = currentUser.user_metadata || {};
+                loadCart();
 
                 const [balance] = await Promise.all([
                     calculateBalance(currentUser.id),
-                    loadProducts()
+                    loadProducts(),
+                    loadCategories(),
+                    refreshCart()
                 ]);
                 currentBalance = balance;
                 updateBalanceDisplay();
@@ -2255,8 +2185,9 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
                     productSearchTimer = setTimeout(() => loadProducts(searchTerm, currentCategory), 250);
                 });
 
-                document.querySelectorAll('.category-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
+                document.getElementById('category-filters').addEventListener('click', event => {
+                    const btn = event.target.closest('.category-btn');
+                    if (btn) {
                         document.querySelectorAll('.category-btn').forEach(b => {
                             b.classList.remove('active');
                         });
@@ -2267,9 +2198,38 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
                         clearTimeout(productSearchTimer);
                         const searchTerm = document.getElementById('product-search').value;
                         loadProducts(searchTerm, currentCategory);
-                    });
+                    }
                 });
 
+                document.getElementById('add-to-cart').addEventListener('click', addToCart);
+                document.getElementById('open-cart').addEventListener('click', async () => {
+                    try {
+                        await refreshCart();
+                        openModal('cart-modal');
+                    } catch (error) {
+                        console.error('Error cargando carrito:', error);
+                        showToast('No se pudo cargar el carrito.', 'error');
+                    }
+                });
+                document.getElementById('close-cart').addEventListener('click', () => closeModal('cart-modal'));
+                document.getElementById('cart-items').addEventListener('click', event => {
+                    const button = event.target.closest('[data-cart-action]');
+                    if (!button || orderPending) return;
+                    const item = cart.find(entry => entry.id === button.dataset.id);
+                    if (!item) return;
+                    const product = cartProducts.find(entry => entry.id === item.id);
+                    if (button.dataset.cartAction === 'remove' || (button.dataset.cartAction === 'decrease' && item.quantity === 1)) {
+                        cart = cart.filter(entry => entry.id !== item.id);
+                    } else if (button.dataset.cartAction === 'decrease') {
+                        item.quantity--;
+                    } else if (product && product.is_active && item.quantity < product.stock) {
+                        item.quantity++;
+                    } else {
+                        return showToast('No hay más unidades disponibles.', 'error');
+                    }
+                    saveCart();
+                    renderCart();
+                });
                 document.getElementById('increase-quantity').addEventListener('click', () => {
                     if (currentProduct && selectedQuantity < currentProduct.stock) {
                         selectedQuantity++;
@@ -2298,7 +2258,6 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
                 });
 
                 document.getElementById('open-map-btn').addEventListener('click', openMapModal);
-                document.getElementById('location-preview').addEventListener('click', openMapModal);
                 document.getElementById('close-map-modal').addEventListener('click', () => {
                     closeModal('map-modal');
                     if (tempMarker && fullscreenMap) {
@@ -2341,7 +2300,7 @@ ${notes ? `📝 <b>NOTAS</b>\n${notes}` : ''}
 
             } catch (error) {
                 console.error('❌ Error en la inicialización:', error);
-                showToast('Error al cargar la aplicación', 'error');
+                showToast(databaseErrorMessage(error), 'error');
             }
         });
     </script>

@@ -1194,21 +1194,34 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
         }
+        /* Armonía con el color del módulo */
+        :root { --primary: #0b988d; --primary-dark: #075b60; --primary-darker: #054a4e; --gradient-primary: linear-gradient(135deg, #0b988d, #075b60); }
+        .btn-paso-nativo, .ios-button { background: var(--gradient-primary); box-shadow: 0 6px 16px rgba(11, 152, 141, 0.28); }
+        .btn-paso-nativo:disabled, .ios-button:disabled { background: var(--border-strong); box-shadow: none; }
+
+        /* Modo oscuro */
+        html.tt-dark { color-scheme: dark; --bg: #0d1716; --surface: #15211f; --surface-alt: #1a2927; --border: #25393a; --border-strong: #345053; --text: #e8f4f2; --text-secondary: #9db5b2; --text-faint: #6f8885; --primary-light: #123432; --primary-soft: #1d4f4b; --accent-light: #3a2d16; --success-light: #12301f; --danger-light: #3a1b19; }
+        html.tt-dark, html.tt-dark body { background: var(--bg); }
+        html.tt-dark .step-dot span, html.tt-dark .step3-context { background: var(--surface); }
+        html.tt-dark .category-chip.active { background: var(--primary-light); }
+        html.tt-dark .category-chip.paso { background: linear-gradient(135deg, #2a2112, var(--accent-light)); border-color: #5a4521; }
     </style>
+    <link rel="stylesheet" href="css/module-header.css">
+    <script src="js/module-theme.js" data-default="light"></script>
 </head>
-<body>
+<body style="--tt-dark:#075b60;--tt-accent:#0b988d;--tt-soft:#e2f5f2">
     <div class="app-shell">
         <div class="screen">
-            <div class="app-bar" id="app-bar">
-                <div class="back-button hidden" id="back-to-operators" role="button" aria-label="Volver atrás">
-                    <i class="fas fa-arrow-left"></i>
-                </div>
-                <div class="app-bar-title">TokTok Recargas</div>
-                <div class="balance-chip">
-                    <i class="fas fa-wallet"></i>
-                    <span id="current-balance">Bs 0</span>
-                </div>
-            </div>
+            <header class="tt-module-nav tt-module-inline-nav" id="app-bar">
+                <a class="tt-module-back" href="dashboard.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+                <div class="tt-module-nav-title">TokTok <span>Recargas</span></div>
+                <span class="tt-module-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            </header>
+            <section class="tt-module-hero tt-module-inline-hero">
+                <div class="tt-module-copy"><span class="tt-module-kicker">Siempre conectado</span><h1>Recargas</h1><p>Elige tu operador y recarga desde TokTok.</p><div class="tt-module-balance">Saldo: <span id="current-balance">Bs 0</span></div></div>
+                <span class="tt-module-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            </section>
+            <button type="button" class="back-button hidden" id="back-to-operators" aria-label="Volver al paso anterior"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
 
             <div class="step-indicator" id="step-indicators">
                 <div class="step-dot active" data-step="1"><span>1</span><small>Operador</small></div>

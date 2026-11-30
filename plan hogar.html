@@ -140,14 +140,42 @@
                 transition-duration: 0.01ms !important;
             }
         }
-    </style>
-</head>
-<body>
+        /* Armonía con el color del módulo */
+        :root { --primary: #3787d7; --primary-dark: #174b8a; }
+        .category-chip.active { box-shadow: 0 4px 10px rgba(55,135,215,0.28); }
+        .input-field:focus { box-shadow: 0 0 0 3px rgba(55,135,215,0.15); }
 
-    <div class="mobile-header">
-        <div class="mobile-header-title">PLAN <span>HOGAR</span> <small style="font-size:10px; color:#64748b; font-weight:600;">· Revendedor</small></div>
-        <i class="fas fa-user-tie" style="color: var(--primary); font-size: 18px;"></i>
-    </div>
+        /* Modo oscuro */
+        html.tt-dark { color-scheme: dark; }
+        html.tt-dark body { background-color: #0c1320; color: #e2e8f0; }
+        html.tt-dark .tabs-container, html.tt-dark .categories-scroll, html.tt-dark .product-card, html.tt-dark .history-item, html.tt-dark .modal-content, html.tt-dark .input-field { background: #152033; border-color: #243349; color: #e2e8f0; }
+        html.tt-dark .category-chip { background: #1b2a42; color: #9fb2cc; }
+        html.tt-dark .category-chip.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; }
+        html.tt-dark .product-name, html.tt-dark .history-product-name, html.tt-dark .modal-content h1, html.tt-dark .modal-content h2, html.tt-dark .modal-content h3 { color: #f1f5f9; }
+        html.tt-dark .product-description, html.tt-dark .features-list li, html.tt-dark .history-detail, html.tt-dark .no-history, html.tt-dark .tab-btn { color: #94a3b8; }
+        html.tt-dark .tab-btn.active { color: #6db0ee; }
+        html.tt-dark .plan-image, html.tt-dark .upload-area { background: #1b2a42; border-color: #345; }
+        html.tt-dark .step-dot, html.tt-dark .step-line { background: #243349; }
+        html.tt-dark .step-dot.active, html.tt-dark .step-line.done { background: var(--primary); }
+        html.tt-dark .product-price, html.tt-dark .plan-speed-display { color: #6db0ee; }
+        html.tt-dark .text-gray-800 { color: #f1f5f9; }
+        html.tt-dark .text-gray-600, html.tt-dark .text-gray-500 { color: #a9b8cc; }
+        html.tt-dark .bg-gray-100 { background: #243349; color: #f1f5f9; }
+    </style>
+    <link rel="stylesheet" href="css/module-header.css">
+    <script src="js/module-theme.js" data-default="light"></script>
+</head>
+<body style="--tt-dark:#174b8a;--tt-accent:#3787d7;--tt-soft:#e9f2ff">
+
+    <header class="tt-module-nav">
+        <a class="tt-module-back" href="dashboard.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        <div class="tt-module-nav-title">TokTok <span>Plan Hogar</span></div>
+        <span class="tt-module-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></span>
+    </header>
+    <section class="tt-module-hero">
+        <div class="tt-module-copy"><span class="tt-module-kicker">Internet para tu hogar</span><h1>Plan Hogar</h1><p>Descubre planes y consulta tus solicitudes.</p></div>
+        <span class="tt-module-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></span>
+    </section>
 
     <div class="tabs-container">
         <button class="tab-btn active" data-tab="plans"><i class="fas fa-box mr-1"></i> Paquetes</button>

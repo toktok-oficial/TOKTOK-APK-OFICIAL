@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <meta name="theme-color" content="#000000">
 <style>
-:root{--bg:#000;--bg2:#0a0a0a;--card:#141414;--card2:#1c1c1c;--text:#fff;--muted:#8a8a8a;--accent:#6F2A82;--border:rgba(255,255,255,.08);--safe-bottom:env(safe-area-inset-bottom,0px);}
-:root.light-mode{--bg:#f5f5f5;--bg2:#fff;--card:#fff;--card2:#fafafa;--text:#1a1a1a;--muted:#666;--accent:#7B1FA2;--border:rgba(0,0,0,.08);}
+:root{--bg:#000;--bg2:#0a0a0a;--card:#141414;--card2:#1c1c1c;--text:#fff;--muted:#8a8a8a;--accent:#c64180;--border:rgba(255,255,255,.08);--safe-bottom:env(safe-area-inset-bottom,0px);}
+:root.light-mode{--bg:#f5f5f5;--bg2:#fff;--card:#fff;--card2:#fafafa;--text:#1a1a1a;--muted:#666;--accent:#c64180;--border:rgba(0,0,0,.08);}
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Public Sans','Inter',sans-serif;-webkit-font-smoothing:antialiased;}
 body{padding-bottom:var(--safe-bottom);transition:background .2s,color .2s;}
@@ -66,7 +66,7 @@ body{padding-bottom:var(--safe-bottom);transition:background .2s,color .2s;}
 .modal-price{font-size:22px;font-weight:800;color:var(--accent);margin-bottom:12px;}
 .btn{width:100%;padding:13px;border-radius:12px;font-size:14.5px;font-weight:700;border:0;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease, opacity .12s ease;}
 .btn:active{transform:scale(.97);}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#8A3A9B);color:#fff;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#75234c);color:#fff;}
 .btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);margin-bottom:0;}
 .btn:disabled{opacity:.5;cursor:not-allowed;}
 .creds-box{background:var(--card2);border:1px dashed var(--accent);border-radius:14px;padding:14px;margin:12px 0;}
@@ -83,15 +83,21 @@ body{padding-bottom:var(--safe-bottom);transition:background .2s,color .2s;}
   .modal, .modal-sheet, .modal-content, .btn, .close-x, .card-mini { transition-duration: .01ms !important; }
 }
 </style>
+<link rel="stylesheet" href="css/module-header.css">
+<script src="js/module-theme.js"></script>
 </head>
-<body>
+<body style="--tt-dark:#75234c;--tt-accent:#c64180;--tt-soft:#fbe8f1">
 
 <div class="app">
-  <div class="header">
-    <a href="dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-    <div class="title">Tarjetas</div>
-    <button class="icon-btn" id="themeBtn" type="button"><i class="fas fa-moon"></i></button>
-  </div>
+  <header class="tt-module-nav">
+    <a href="dashboard.html" class="tt-module-back" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+    <div class="tt-module-nav-title">TokTok <span>Tarjetas</span></div>
+    <div class="tt-module-actions"><button class="tt-module-action" id="themeBtn" type="button" aria-label="Cambiar tema"><i class="fas fa-moon" aria-hidden="true"></i></button></div>
+  </header>
+  <section class="tt-module-hero">
+    <div class="tt-module-copy"><span class="tt-module-kicker">Tus tarjetas digitales</span><h1>Tarjetas</h1><p>Encuentra y consulta tus tarjetas en un solo lugar.</p></div>
+    <span class="tt-module-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+  </section>
 
   <div class="balance-pill">
     <div>

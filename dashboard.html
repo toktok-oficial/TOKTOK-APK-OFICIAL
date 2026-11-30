@@ -225,6 +225,15 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
 .balance-card{position:relative;overflow:hidden;margin:0 16px 20px;padding:22px;border-radius:22px;background:linear-gradient(135deg,#4A145A 0%,#6F2A82 55%,#8A3A9B 100%);box-shadow:0 10px 35px rgba(74,20,90,.42);}
 .balance-card::before{position:absolute;top:-50px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);content:'';}
 .balance-card::after{position:absolute;bottom:-70px;left:-20px;width:160px;height:160px;border-radius:50%;background:rgba(0,0,0,.08);content:'';}
+.partner-shortcut{position:absolute;right:16px;top:14px;z-index:3;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;}
+.partner-shortcut:hover{background:rgba(255,255,255,.28);}
+.partner-shortcut:disabled{opacity:.6;cursor:wait;}
+.desktop-partner-shortcut{top:58px;}
+.partner-denied-dialog{width:min(360px,calc(100% - 32px));padding:32px 24px;border:0;border-radius:22px;background:#fff;color:#2d1b35;text-align:center;box-shadow:0 24px 70px rgba(30,10,40,.3);}
+.partner-denied-dialog::backdrop{background:rgba(20,10,30,.65);backdrop-filter:blur(4px);}
+.partner-denied-icon{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 18px;border-radius:22px;background:#f5eafa;color:#8b3da3;font-size:28px;}
+.partner-denied-dialog h2{margin:0 0 24px;font-size:24px;font-weight:800;}
+.partner-denied-dialog button{width:100%;padding:13px;border:0;border-radius:12px;background:#6f2a82;color:#fff;font-weight:700;cursor:pointer;}
 .balance-label{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin-bottom:8px;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;}
 .balance-label span{padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.95);font-size:10px;font-weight:700;}
 .balance-amount,.balance-hidden{position:relative;z-index:1;margin-bottom:4px;color:#fff;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;}
@@ -337,6 +346,12 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
 </head>
 <body>
 
+<dialog id="partner-denied-dialog" class="partner-denied-dialog" aria-labelledby="partner-denied-title">
+  <div class="partner-denied-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+  <h2 id="partner-denied-title">Usted no es socio</h2>
+  <button type="button" id="partner-denied-close">Entendido</button>
+</dialog>
+
 <div id="dashboard-loading" role="status" aria-live="polite" aria-label="Cargando tu cuenta TokTok">
   <div class="dashboard-loading-content">
     <div class="dashboard-loading-spinner" aria-hidden="true"></div>
@@ -373,6 +388,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
       </div>
 
       <div class="balance-card">
+        <button type="button" class="partner-shortcut" title="Panel de socios" aria-label="Panel de socios"><i class="fas fa-handshake" aria-hidden="true"></i></button>
         <div class="balance-label">Saldo disponible <span>Cuenta TokTok</span></div>
         <div id="mobile-balance" class="balance-amount">Bs 0.00</div>
         <div class="balance-sub">Saldo de tu cuenta</div>
@@ -408,6 +424,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
           </span>
           <span class="action-label">Plan Hogar</span>
         </a>
+        <a href="mis-sellos.html" class="action-item"><span class="action-icon"><i class="fas fa-stamp" aria-hidden="true"></i></span><span class="action-label">Mis sellos</span></a>
       </div>
 
       <div class="section-title"><h3>Movimientos recientes</h3><button id="mobile-open-transactions-btn" type="button">Historial completo</button></div>
@@ -609,6 +626,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
         </div>
 
         <div class="balance-card">
+          <button type="button" class="partner-shortcut desktop-partner-shortcut" title="Panel de socios" aria-label="Panel de socios"><i class="fas fa-handshake" aria-hidden="true"></i></button>
           <div class="desktop-card-top">
             <div class="desktop-card-chip-area">
               <div class="desktop-card-chip-icon"><i class="fas fa-microchip"></i></div>
@@ -663,6 +681,9 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
               <div class="text-left"><p class="text-base font-semibold">Plan Hogar</p><p class="text-xs text-white text-opacity-80">Internet para tu casa</p></div>
             </div>
             <i class="fas fa-chevron-right text-white text-opacity-70"></i>
+          </a>
+          <a href="mis-sellos.html" class="action-card w-full p-5 flex items-center justify-between text-white rounded-3xl min-h-[96px]" style="background:linear-gradient(135deg,#6d28d9,#9333ea);">
+            <div class="flex items-center space-x-4"><div class="action-icon bg-white bg-opacity-20"><i class="fas fa-stamp"></i></div><div class="text-left"><p class="text-base font-semibold">Mis sellos</p><p class="text-xs text-white text-opacity-80">Consulta tus tarjetas</p></div></div><i class="fas fa-chevron-right"></i>
           </a>
           <a href="yape promo.html" class="action-card w-full p-5 flex items-center justify-between text-white rounded-3xl shadow-[0_30px_60px_-30px_rgba(76,29,149,0.9)] min-h-[96px]" style="background:linear-gradient(135deg,#2e1065,#4c1d95); border:1px solid rgba(196,181,253,.35);">
             <div class="flex items-center space-x-4">
@@ -1770,6 +1791,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) { window.location.href = 'index.html'; return; }
   currentUser = session.user;
+  const partnerDeniedDialog = document.getElementById('partner-denied-dialog');
+  document.getElementById('partner-denied-close').addEventListener('click', () => partnerDeniedDialog.close());
+  document.querySelectorAll('.partner-shortcut').forEach(button => button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const { data: role, error } = await supabase.rpc('socios_mi_rol');
+      if (error) throw error;
+      if (role === 'socio' || role === 'superadmin') window.location.href = 'socios.html';
+      else partnerDeniedDialog.showModal();
+    } catch (error) {
+      console.error('Error al comprobar el rol de socio:', error);
+      showToast('No se pudo comprobar si es socio. Inténtalo nuevamente.', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  }));
   const [profile, ads] = await Promise.all([
     loadUserProfile(currentUser.id),
     loadAds(),

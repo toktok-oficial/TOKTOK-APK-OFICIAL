@@ -177,50 +177,69 @@
   @media (prefers-reduced-motion: reduce) {
     .yape-option, .yape-footer #participar { transition: none !important; }
   }
+  /* Armonía con el color del módulo */
+  .yape-footer #participar { background: linear-gradient(135deg, var(--tt-accent), var(--tt-dark)) !important; box-shadow: 0 8px 18px rgba(134, 81, 203, .3) !important; }
+  .yape-footer #participar:disabled { background: #3f3f46 !important; box-shadow: none !important; }
+  .yape-option > div > div:first-child { color: #c4aef0 !important; }
+  .yape-number-field:focus-within, .yape-option:hover, .yape-option.yape-option-active { border-color: var(--tt-accent) !important; }
+  .yape-option.yape-option-active { box-shadow: inset 0 0 0 1px var(--tt-accent); }
+  /* Modo claro */
+  html.tt-light { color-scheme: light; }
+  html.tt-light, html.tt-light body { background: #f5f1fb !important; color: #241a30; }
+  html.tt-light .yape-shell { background: linear-gradient(180deg, #faf7fe 0%, #f5f1fb 100%) !important; box-shadow: 0 0 40px rgba(66, 32, 117, .08); }
+  html.tt-light .yape-shell::before { display: none; }
+  html.tt-light .yape-form { background: #fff; border-color: #e4daf3; box-shadow: 0 14px 32px -24px rgba(66, 32, 117, .3); }
+  html.tt-light .yape-form section > div:first-child span:first-child { color: #6b5b82 !important; }
+  html.tt-light #contador { color: #8f82a3; }
+  html.tt-light .yape-number-field { background: #faf7fe !important; border-color: #ddd1f0 !important; }
+  html.tt-light .yape-number-field:focus-within { background: #fff !important; }
+  html.tt-light .yape-number-field input { color: #241a30 !important; }
+  html.tt-light .yape-number-field input::placeholder { color: #a99dbb !important; }
+  html.tt-light .yape-option { background: #fff !important; border-color: #ddd1f0 !important; }
+  html.tt-light .yape-option:hover { background: #faf7fe !important; }
+  html.tt-light .yape-option.yape-option-active { background: #f0e9fb !important; }
+  html.tt-light .yape-option > div > div:first-child { color: var(--tt-accent) !important; background: #f0e9fb !important; border-color: #ddd1f0 !important; }
+  html.tt-light .yape-option .yape-option-title { color: #241a30 !important; }
+  html.tt-light .yape-option .yape-option-subtitle { color: #7d6f93 !important; }
+  html.tt-light #qrCargado > div:first-child, html.tt-light #qrScanListo > div:first-child { color: #15803d !important; background: #dcfce7 !important; border-color: #86efac !important; }
+  html.tt-light #qrCargado .yape-option-title, html.tt-light #qrScanListo .yape-option-title { color: #15803d !important; }
+  html.tt-light #qrCargado .yape-option-subtitle, html.tt-light #qrScanListo .yape-option-subtitle { color: #16a34a !important; }
+  html.tt-light #resultado[class*="bg-yellow-500/10"] { color: #854d0e !important; background: #fef9c3 !important; border-color: #fde047 !important; }
+  html.tt-light #resultado[class*="bg-green-500/10"] { color: #166534 !important; background: #dcfce7 !important; border-color: #86efac !important; }
+  html.tt-light #resultado[class*="bg-slate-500/10"] { color: #334155 !important; background: #f1f5f9 !important; border-color: #cbd5e1 !important; }
+  html.tt-light #resultado[class*="bg-red-500/10"] { color: #991b1b !important; background: #fee2e2 !important; border-color: #fca5a5 !important; }
+  html.tt-light .yape-footer { background: rgba(255, 255, 255, .97) !important; border-top-color: #e4daf3; box-shadow: 0 -8px 22px rgba(66, 32, 117, .08); }
+  html.tt-light .yape-history-dialog { background: #fff !important; border-color: #e4daf3 !important; box-shadow: 0 20px 50px rgba(66, 32, 117, .2) !important; }
+  html.tt-light .yape-history-dialog .text-white { color: #241a30 !important; }
+  html.tt-light .yape-history-dialog .text-slate-400, html.tt-light .yape-history-dialog .text-slate-500 { color: #7d6f93 !important; }
+  html.tt-light .yape-history-dialog .bg-ink3 { background: #f5f1fb !important; }
+  html.tt-light .yape-history-dialog .border-borde\/70, html.tt-light .yape-history-dialog .border-borde2\/80 { border-color: #e4daf3 !important; }
+  html.tt-light .yape-history-item { background: #faf7fe !important; border-color: #e4daf3 !important; }
+  html.tt-light .yape-history-item .yape-history-title { color: #241a30 !important; }
+  html.tt-light .yape-history-item .yape-history-date { color: #7d6f93 !important; }
 </style>
+<link rel="stylesheet" href="css/module-header.css">
+<script src="js/module-theme.js" data-default="dark"></script>
 </head>
-<body class="font-system bg-ink text-slate-100 antialiased min-h-screen flex justify-center">
+<body class="font-system bg-ink text-slate-100 antialiased min-h-screen flex justify-center" style="--tt-dark:#422075;--tt-accent:#8651cb;--tt-soft:#f0e9fb">
 
   <div class="yape-shell w-full max-w-[460px] min-h-screen flex flex-col relative
               bg-gradient-to-b from-ink via-ink2 to-ink
               before:content-[''] before:absolute before:inset-0 before:pointer-events-none
               before:bg-[radial-gradient(circle_at_50%_0%,rgba(109,40,217,.18),transparent_45%),radial-gradient(circle_at_50%_100%,rgba(76,29,149,.22),transparent_50%)]">
 
-    <header class="yape-header relative z-10 sticky top-0 backdrop-blur-xl bg-ink/70 border-b border-borde/60">
-      <div class="h-[52px] flex items-center justify-between px-4">
-        <a href="dashboard.html" class="yape-back" aria-label="Volver al inicio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-               stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
-            <path d="m15 18-6-6 6-6"/><path d="M9 12h11"/>
-          </svg>
-        </a>
-        <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-[7px] bg-gradient-to-br from-yape2 to-yape4
-                      flex items-center justify-center shadow-[0_2px_8px_rgba(109,40,217,.5)]">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"
-                 stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
-              <path d="M12 2L4 7v10l8 5 8-5V7z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
-          </div>
-          <span class="yape-brand text-[15px] font-semibold tracking-tight text-white">YAPE</span>
-        </div>
-        <button id="btnHistorial" type="button" aria-label="Historial"
-                class="w-7 h-7 rounded-[8px] flex items-center justify-center text-slate-300
-                       border border-borde2/70 bg-ink3/70 hover:border-yape2/60 hover:text-white
-                       active:scale-95 transition-all">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-            <path d="M3 3v5h5"/>
-            <path d="M12 7v5l3 2"/>
-          </svg>
-        </button>
-      </div>
+    <header class="tt-module-nav">
+      <a href="dashboard.html" class="tt-module-back" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <div class="tt-module-nav-title">TokTok <span>Yape Promo</span></div>
+      <button id="btnHistorial" class="tt-module-action" type="button" aria-label="Historial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></button>
     </header>
 
     <main class="yape-main relative z-10 flex-1 overflow-y-auto no-scrollbar px-4 pt-6 pb-44">
 
+      <section class="tt-module-hero tt-module-inline-hero">
+        <div class="tt-module-copy"><span class="tt-module-kicker">Promociones TokTok</span><h1>Yape Promo</h1><p>Participa y consulta tus promociones.</p></div>
+        <span class="tt-module-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M7.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm9 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></span>
+      </section>
       <div id="formParticipacion" class="yape-form">
         <section class="mb-3">
           <div class="flex items-center justify-between px-1 mb-2">

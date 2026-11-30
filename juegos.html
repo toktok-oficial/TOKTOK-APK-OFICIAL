@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  :root{--green:#10b981;--green-light:#34d399;--green-dark:#059669;--bg:#0a0a0a;--card:#141414;--border:#262626;--text:#f5f5f5;--muted:#a3a3a3;--dim:#737373;color-scheme:dark;}
+  :root{--green:#109c73;--green-light:#2fc79b;--green-dark:#075646;--bg:#0a0a0a;--card:#141414;--border:#262626;--text:#f5f5f5;--muted:#a3a3a3;--dim:#737373;color-scheme:dark;}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden;font-size:14px;line-height:1.4;}
   .icon{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:currentColor}
   .header{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;}
@@ -89,19 +89,34 @@
   .blocked{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;text-align:center;}
   .req-block{margin-bottom:14px}
   .req-error{color:#ef4444;font-size:11px;margin-top:5px;font-weight:600;display:none}
+  /* Armonía con el color del módulo */
+  .btn-green{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff}
+  .cat-btn.active{background:var(--green);color:#fff}
+  .toast,.stock-in{color:#fff}
+  .spinner{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+  /* Modo claro */
+  html.tt-light{color-scheme:light;--bg:#f1f6f4;--card:#fff;--border:#dbe8e3;--text:#14211d;--muted:#51645e;--dim:#7a8d87;--green-light:#0d7a5a}
+  html.tt-light .card-name,html.tt-light .modal-title,html.tt-light .detail-value,html.tt-light .result-title{color:var(--text)}
+  html.tt-light .modal-body{background:#fff}
+  html.tt-light .modal{background:rgba(20,33,29,.55)}
+  html.tt-light .card-img-wrap,html.tt-light .detail-img{background:#e8f0ed}
+  html.tt-light .modal-close{background:#eef4f2}
+  html.tt-light .btn-gray{background:#e4eeea;color:var(--text)}
 </style>
+<link rel="stylesheet" href="css/module-header.css">
+<script src="js/module-theme.js" data-default="dark"></script>
 </head>
-<body>
+<body style="--tt-dark:#075646;--tt-accent:#109c73;--tt-soft:#e4f6ef">
 
-<div class="header">
-  <div class="header-title">TOKTOK</div>
-  <div class="header-balance">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/>
-    </svg>
-    <span id="balance">Cargando...</span>
-  </div>
-</div>
+<header class="tt-module-nav">
+  <a class="tt-module-back" href="dashboard.html" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+  <div class="tt-module-nav-title">TokTok <span>Juegos</span></div>
+  <span class="tt-module-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l3 9-2 2-4-3H9l-4 3-2-2 3-9zM8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg></span>
+</header>
+<section class="tt-module-hero">
+  <div class="tt-module-copy"><span class="tt-module-kicker">Diversión en TokTok</span><h1>Juegos</h1><p>Encuentra recargas y paquetes para tus juegos.</p><div class="tt-module-balance">Saldo: <span id="balance">Cargando...</span></div></div>
+  <span class="tt-module-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l3 9-2 2-4-3H9l-4 3-2-2 3-9zM8 11v4m-2-2h4m6-1h.01M18 14h.01"/></svg></span>
+</section>
 
 <div id="games-section">
   <div class="search-wrap">
