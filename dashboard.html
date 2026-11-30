@@ -264,16 +264,16 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
 .mov-val{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .mov-val.in{color:var(--success);}.mov-val.out{color:var(--text);}
 .mov-date{margin-top:2px;color:var(--muted);font-size:11px;}
-.bottom-nav{position:fixed;right:auto;bottom:var(--app-viewport-bottom,0px);left:50%;z-index:10;display:flex;align-items:center;justify-content:space-between;width:min(100%,480px);max-width:480px;height:calc(72px + var(--safe-area-inset-bottom));transform:translateX(-50%);padding:0 max(10px,var(--safe-area-inset-left)) var(--safe-area-inset-bottom) max(10px,var(--safe-area-inset-right));border:1px solid var(--border);border-bottom:0;border-radius:20px 20px 0 0;background:rgba(20,20,20,.98);box-shadow:0 -2px 12px rgba(0,0,0,.1);}
+.bottom-nav{position:fixed;right:auto;bottom:var(--app-viewport-bottom,0px);left:50%;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;width:min(100%,480px);max-width:480px;height:calc(72px + var(--safe-area-inset-bottom));transform:translateX(-50%);padding:0 max(10px,var(--safe-area-inset-left)) var(--safe-area-inset-bottom) max(10px,var(--safe-area-inset-right));border:1px solid var(--border);border-bottom:0;border-radius:20px 20px 0 0;background:rgba(20,20,20,.98);box-shadow:0 -2px 12px rgba(0,0,0,.1);}
 :root.light-mode .bottom-nav{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08);}
-.bottom-nav .nav-item{position:relative;z-index:1;display:flex;height:72px;min-width:0;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 5px;border-radius:16px;color:var(--muted);font-size:inherit;text-decoration:none;transition:color .16s;}
+.bottom-nav .nav-item{position:relative;z-index:1;display:flex;width:100%;height:72px;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 5px;border-radius:16px;color:var(--muted);font-size:inherit;text-decoration:none;transition:color .16s;}
 .bottom-nav .nav-item.active{color:var(--accent);}
 .bottom-nav .nav-item.active .nav-icon-wrap{background:var(--accent-soft);}
 .nav-indicator{position:absolute;bottom:calc(4px + var(--safe-area-inset-bottom));left:0;z-index:0;width:36px;height:3px;border-radius:3px;background:var(--accent);pointer-events:none;transition:transform .22s cubic-bezier(.2,.7,.2,1);will-change:transform;}
 .nav-icon-wrap{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;transition:background .16s;}
 .nav-label{font-size:10px;font-weight:600;line-height:1.1;white-space:nowrap;}
-.fab{position:absolute;bottom:calc(20px + var(--safe-area-inset-bottom));left:50%;z-index:11;display:flex;align-items:center;justify-content:center;width:56px;height:56px;transform:translateX(-50%);border:3px solid var(--bg);border-radius:50%;background:linear-gradient(135deg,var(--accent),#4A145A);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(74,20,90,.6);transition:transform .2s,box-shadow .2s;}
-.fab:hover{transform:translateX(-50%) scale(1.08);box-shadow:0 10px 30px rgba(74,20,90,.72);}
+.fab{position:relative;z-index:11;display:flex;align-items:center;justify-content:center;justify-self:center;width:56px;height:56px;margin:0;transform:translateY(-12px);border:3px solid var(--bg);border-radius:50%;background:linear-gradient(135deg,var(--accent),#4A145A);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(74,20,90,.6);transition:transform .2s,box-shadow .2s;}
+.fab:hover{transform:translateY(-12px) scale(1.08);box-shadow:0 10px 30px rgba(74,20,90,.72);}
 .tab-filters{display:flex;gap:8px;overflow-x:auto;padding:0 16px 14px;scrollbar-width:none;}
 .tab-filters::-webkit-scrollbar{display:none;}
 .tab-btn{padding:7px 14px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:all .2s;}
@@ -343,6 +343,7 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 </style>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+<link rel="stylesheet" href="css/christmas.css">
 </head>
 <body>
 
@@ -473,15 +474,13 @@ body{font-family:'Public Sans',sans-serif;background:var(--bg);color:var(--text)
     </div>
   </div>
 
-  <button class="fab" id="mobile-wallet-fab" type="button" title="Recargar saldo" aria-label="Recargar saldo">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1zM17 17h4M17 17v4"/></svg>
-  </button>
-
   <div class="bottom-nav">
     <span class="nav-indicator" aria-hidden="true"></span>
     <a href="#" class="nav-item active" data-view="home"><span class="nav-icon-wrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span class="nav-label">Inicio</span></a>
     <a href="#" class="nav-item" data-view="transactions"><span class="nav-icon-wrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span><span class="nav-label">Movimientos</span></a>
-    <div style="width:54px;flex-shrink:0;"></div>
+    <button class="fab" id="mobile-wallet-fab" type="button" title="Recargar saldo" aria-label="Recargar saldo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h1v1h-1zM20 20h1v1h-1zM17 17h4M17 17v4"/></svg>
+    </button>
     <a href="#" class="nav-item" data-view="announcements"><span class="nav-icon-wrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 0 0 2 2h2l4 5V4l-4 5H5a2 2 0 0 0-2 2z"/><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></span><span class="nav-label">Anuncios</span></a>
     <a href="#" class="nav-item" data-view="profile"><span class="nav-icon-wrap"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="nav-label">Perfil</span></a>
   </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toktok-cache-v2';
+const CACHE_NAME = 'toktok-cache-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -6,6 +6,7 @@ const urlsToCache = [
   '/invitar.html',
   '/manifest.json',
   '/css/style.css',
+  '/css/christmas.css',
   '/js/auth.js',
   '/icons/ico.png',
   '/icons/ico2.png'

@@ -84,8 +84,8 @@ button.secondary:hover{background:#e6d9fc}
 .partner-page .card-actions .delete-card-btn:hover{background:rgba(255,255,255,.26)}
 .empty-cards{margin:0;padding:24px 12px;text-align:center;border:1px dashed #e6d9eb;border-radius:14px;color:#95849d;font-size:13px}
 @media(max-width:380px){.partner-nav button{font-size:11px}.partner-nav button i{display:block;margin:0 0 4px}.partner-panel{padding:17px}.search-button{padding:12px}}
-.rewards-page{background:#f7f5fa;color:#241a30}
-.rewards-main{max-width:680px;padding:22px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+.rewards-page{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#faf8fc 0%,#f3edf7 100%);color:#241a30}
+.rewards-main{display:flex;flex-direction:column;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);max-width:760px;padding:22px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .rewards-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px;border-radius:22px;background:linear-gradient(135deg,#4a145a,#8e3da1);color:#fff;box-shadow:0 12px 25px rgba(74,20,90,.2)}
 .rewards-hero::after{content:"";position:absolute;right:-28px;top:-60px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07)}
 .rewards-hero-copy,.rewards-hero-icon{position:relative;z-index:1}
@@ -96,7 +96,7 @@ button.secondary:hover{background:#e6d9fc}
 .rewards-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:27px 2px 15px}
 .rewards-heading h2{margin:0;font-size:19px}.rewards-heading p{margin:4px 0 0;color:#95889b;font-size:12px}
 .rewards-count{flex-shrink:0;border-radius:20px;padding:7px 11px;background:#f0e5f4;color:#793c89;font-size:11px;font-weight:700}
-.rewards-list{display:grid;gap:16px}
+.rewards-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .reward-card{min-height:0;padding:22px;border-radius:22px;box-shadow:0 10px 24px rgba(55,23,80,.15)}
 .reward-card::before{background:linear-gradient(135deg,rgba(26,11,35,.76),rgba(26,11,35,.54))}
 .reward-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}

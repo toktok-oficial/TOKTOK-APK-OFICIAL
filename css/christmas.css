@@ -1,0 +1,166 @@
+:root {
+  --holiday-pine: #14583e;
+  --holiday-berry: #9f233b;
+  --holiday-gold: #f2c65e;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  inset: -100px 0 0;
+  z-index: 9999;
+  background-repeat: repeat;
+  content: "";
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(2px 2px at 24px 32px, rgba(255,255,255,.92) 99%, transparent),
+    radial-gradient(2px 2px at 118px 94px, rgba(255,255,255,.72) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 184px 164px, rgba(255,255,255,.82) 99%, transparent);
+  background-size: 220px 220px;
+  opacity: .46;
+  animation: holiday-snowfall 13s linear infinite;
+}
+
+body::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 56px 70px, rgba(255,255,255,.88) 99%, transparent),
+    radial-gradient(2.5px 2.5px at 156px 138px, rgba(255,255,255,.68) 99%, transparent);
+  background-size: 260px 260px;
+  opacity: .32;
+  animation: holiday-snowfall 19s linear infinite reverse;
+}
+
+.tt-module-nav,
+.partner-header,
+.shop-top,
+.topbar {
+  border-bottom: 1px solid rgba(242, 198, 94, .5) !important;
+  box-shadow: 0 5px 20px rgba(20, 54, 39, .2), 0 1px 0 rgba(255,255,255,.12) inset !important;
+}
+
+.tt-module-nav {
+  background-color: var(--holiday-pine) !important;
+  background-image:
+    linear-gradient(90deg, rgba(13, 30, 25, .48), rgba(30, 17, 38, .2)),
+    url("https://i.pinimg.com/1200x/d0/39/f2/d039f2af2307e9b741614baa73ca1484.jpg") !important;
+  background-position: center 42%;
+  background-size: cover;
+}
+
+.partner-header {
+  background-color: var(--holiday-pine) !important;
+  background-image:
+    linear-gradient(90deg, rgba(13, 30, 25, .48), rgba(30, 17, 38, .2)),
+    url("https://i.pinimg.com/1200x/d0/39/f2/d039f2af2307e9b741614baa73ca1484.jpg") !important;
+  background-position: center 42%;
+  background-size: cover;
+}
+
+.tt-module-hero,
+.tt-module-hero:has(.tt-module-balance) {
+  border: 1px solid rgba(242, 198, 94, .45);
+  box-shadow: 0 12px 28px rgba(20, 54, 39, .2);
+}
+
+.tt-module-hero:not(:has(.tt-module-balance)) {
+  background: linear-gradient(125deg, #14583e, #20734e 58%, #9f233b) !important;
+}
+
+.tt-module-balance {
+  border-color: rgba(242, 198, 94, .48) !important;
+  box-shadow: 0 3px 12px rgba(20, 54, 39, .12);
+}
+
+.balance-card {
+  background-color: #33153f !important;
+  background-image:
+    linear-gradient(110deg, rgba(30, 13, 48, .62), rgba(42, 17, 58, .22)),
+    url("https://img.magnific.com/fotos-premium/fondo-navidad-purpura-regalo-abeto-juguetes-arcos_106029-557.jpg?semt=ais_hybrid&w=740&q=80") !important;
+  background-position: center;
+  background-size: cover;
+  border: 1px solid rgba(255, 231, 173, .65) !important;
+  box-shadow: 0 12px 34px rgba(83, 25, 70, .38), 0 0 0 1px rgba(255,255,255,.12) inset !important;
+}
+
+.balance-card::before {
+  display: none;
+}
+
+.avatar,
+.mobile-avatar {
+  position: relative;
+  overflow: visible;
+}
+
+.profile-avatar-shell .avatar {
+  overflow: visible;
+}
+
+.avatar img,
+.mobile-avatar img {
+  border-radius: 50%;
+}
+
+.avatar::after,
+.mobile-avatar::after {
+  position: absolute;
+  top: -8px;
+  right: 3px;
+  z-index: 2;
+  width: clamp(23px, 40%, 31px);
+  height: clamp(19px, 29%, 23px);
+  border-radius: 45% 45% 28% 28%;
+  background: linear-gradient(to bottom, #d9263f 0 73%, #fff 74% 100%);
+  box-shadow: 0 1px 3px rgba(0,0,0,.32);
+  clip-path: polygon(0 100%, 100% 100%, 72% 0);
+  content: "";
+  pointer-events: none;
+  transform: rotate(13deg);
+}
+
+.avatar::before,
+.mobile-avatar::before {
+  position: absolute;
+  top: -9px;
+  right: clamp(4px, 12%, 9px);
+  z-index: 3;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  content: "";
+  pointer-events: none;
+}
+
+.profile-hero,
+.profile-settings,
+.wallet-card,
+.mobile-card,
+.card,
+.balance-pill {
+  border-color: rgba(20, 88, 62, .2);
+  box-shadow: 0 8px 24px rgba(25, 70, 49, .08);
+}
+
+@keyframes holiday-snowfall {
+  from { transform: translateY(0); }
+  to { transform: translateY(220px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
