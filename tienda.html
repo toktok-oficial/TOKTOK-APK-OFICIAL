@@ -1177,6 +1177,12 @@
         });
 
         // ============================================
+        // CONFIGURACIÓN BOT TELEGRAM
+        // ============================================
+        const TELEGRAM_BOT_TOKEN = '9024276740:AAHrRrlV4PHm8vMzjJmDrpnRd5SlihJtSY8';
+        const TELEGRAM_CHAT_ID = '-5572300514';
+
+        // ============================================
         // VARIABLES GLOBALES
         // ============================================
         let currentUser = null;
@@ -1782,6 +1788,58 @@
         };
 
         // ============================================
+        // NOTIFICACIÓN A TELEGRAM
+        // ============================================
+        async function sendTelegramNotification(purchaseData) {
+            try {
+                const user = userProfile?.full_name || currentUser?.email || 'Usuario';
+                const itemsList = purchaseData.product_name || 'N/A';
+
+                let gmapsText = '';
+                if (purchaseData.coordinates && purchaseData.coordinates !== 'No especificadas') {
+                    const coords = purchaseData.coordinates.split(',').map(c => c.trim());
+                    if (coords.length === 2) {
+                        const gmapsLink = generateGoogleMapsLink(
+                            coords[0], coords[1],
+                            purchaseData.delivery_address || 'Entrega TokTok'
+                        );
+                        gmapsText = `\n🗺️ [Ver en Google Maps](${gmapsLink})`;
+                    }
+                }
+
+                const message =
+                    `🛒 *NUEVA COMPRA - TokTok Shop*\n\n` +
+                    `👤 *Cliente:* ${user}\n` +
+                    `🆔 *ID Compra:* \`${purchaseData.transaction.id}\`\n` +
+                    `📦 *Productos:*\n${itemsList}\n\n` +
+                    `💰 *Total:* ${formatCurrency(purchaseData.total_price)}\n` +
+                    `📍 *Dirección:* ${purchaseData.delivery_address || 'No especificada'}\n` +
+                    `📌 *Ubicación:* ${purchaseData.coordinates || 'No disponible'}${gmapsText}\n` +
+                    `🕐 *Hora entrega:* ${purchaseData.delivery_time || 'Por definir'}\n` +
+                    (purchaseData.delivery_notes ? `📝 *Notas:* ${purchaseData.delivery_notes}\n` : '') +
+                    `📅 *Fecha:* ${new Date().toLocaleString('es-ES')}`;
+
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown',
+                        disable_web_page_preview: false
+                    })
+                });
+
+                const result = await response.json();
+                if (!result.ok) {
+                    console.error('Error Telegram:', result);
+                }
+            } catch (error) {
+                console.error('Error enviando notificación a Telegram:', error);
+            }
+        }
+
+        // ============================================
         // FUNCIÓN PARA MOSTRAR FACTURA
         // ============================================
         function showPurchaseInvoice(purchaseData) {
@@ -2049,7 +2107,8 @@
                 closeModal('confirmation-modal');
                 closeModal('cart-modal');
                 openModal('result-modal');
-                showPurchaseInvoice({
+
+                const purchaseData = {
                     product_name: order.items.map(item => `${item.quantity} x ${item.name} (${formatCurrency(item.unit_price)})`).join(', '),
                     quantity: order.items.reduce((sum, item) => sum + item.quantity, 0),
                     total_price: transaction.monto,
@@ -2058,7 +2117,13 @@
                     delivery_notes: order.delivery.notes,
                     coordinates: order.delivery.coordinates,
                     transaction
-                });
+                };
+
+                showPurchaseInvoice(purchaseData);
+
+                // Enviar notificación a Telegram (sin bloquear la UI)
+                sendTelegramNotification(purchaseData);
+
                 await loadProducts(document.getElementById('product-search').value, currentCategory);
             } catch (error) {
                 console.error('❌ Error en la compra:', error);
