@@ -12,9 +12,10 @@
   const page = document.body.dataset.page;
   const content = document.getElementById('content');
   let currentUser = null;
-  let template = null;
+  let publication = null;
   let selectedUser = null;
   let searchVersion = 0;
+  let partnerCards = [];
 
   // El diseño se conserva como tarjeta propia; el prefijo permite ocultarlo sin cambiar el esquema.
   function templatePrefix() {
@@ -40,6 +41,18 @@
     if (error) throw new Error(error.message);
     return data;
   }
+  async function loadPartnerCards(name, sortByDate = false) {
+    const cards = [];
+    const pageSize = 100;
+    for (let offset = 0; ; offset += pageSize) {
+      let query = client.rpc(name);
+      if (sortByDate) query = query.order('created_at', { ascending: false });
+      const { data, error } = await query.order('id', { ascending: true }).range(offset, offset + pageSize - 1);
+      if (error) throw new Error(error.message);
+      cards.push(...data);
+      if (data.length < pageSize) return cards;
+    }
+  }
   function element(tag, text, className) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -56,9 +69,15 @@
       console.error('URL de imagen inválida:', error);
     }
   }
+  function completionBanner() {
+    const banner = element('div', undefined, 'completion-banner');
+    banner.append(element('strong', '¡Completado!'), element('span', '¡Felicidades!'));
+    return banner;
+  }
   function renderUserCard(card) {
     const node = element('article', undefined, 'stamp-card reward-card');
     setCardBackground(node, card.color, card.imagen_url);
+    node.classList.toggle('completed-card', card.llenos === card.total);
     const top = element('div', undefined, 'reward-card-top');
     const name = element('div', undefined, 'reward-card-name');
     name.append(element('h3', card.titulo));
@@ -82,7 +101,9 @@
     const fill = element('span', undefined, 'reward-progress-fill');
     fill.style.width = `${card.llenos / card.total * 100}%`;
     progress.append(fill);
-    node.append(top, stamps, label, progress);
+    node.append(top);
+    if (card.llenos === card.total) node.append(completionBanner());
+    node.append(stamps, label, progress);
     return node;
   }
 
@@ -90,10 +111,12 @@
     if (!editable) return renderUserCard(card);
     const node = element('article', undefined, 'stamp-card');
     setCardBackground(node, card.color, card.imagen_url);
+    node.classList.toggle('completed-card', card.llenos === card.total);
     node.append(element('h3', card.titulo));
     const person = card.nombre || 'Usuario';
     node.append(element('p', `${editable ? 'Cliente' : 'Socio'}: ${person}${editable && card.telefono ? ` · ${card.telefono}` : ''}`));
     node.append(element('p', `${card.llenos} de ${card.total} sellos${card.llenos === card.total ? ' · Completada' : ''}`));
+    if (card.llenos === card.total) node.append(completionBanner());
     const stamps = element('div', undefined, 'stamps');
     stamps.setAttribute('aria-label', `${card.llenos} de ${card.total} círculos llenos`);
     for (let i = 0; i < card.total; i++) {
@@ -106,24 +129,28 @@
       const actions = element('div', undefined, 'card-actions');
       const remove = element('button', '− Quitar');
       const add = element('button', '+ Agregar');
-      const deleteCard = element('button', 'Eliminar tarjeta', 'delete-card-btn');
-      remove.type = add.type = deleteCard.type = 'button';
+      const deleteCard = card.publicada ? null : element('button', 'Eliminar tarjeta', 'delete-card-btn');
+      remove.type = add.type = 'button';
+      if (deleteCard) deleteCard.type = 'button';
       remove.disabled = card.llenos === 0;
       add.disabled = card.llenos === card.total;
       for (const [button, change] of [[remove, -1], [add, 1]]) {
         button.addEventListener('click', async () => {
-          remove.disabled = add.disabled = deleteCard.disabled = true;
+          remove.disabled = add.disabled = true;
+          if (deleteCard) deleteCard.disabled = true;
           try {
-            await rpc('socios_cambiar_relleno', { p_tarjeta: card.id, p_cambio: change });
+            await rpc(card.publicada ? 'socios_cambiar_sello_publicado' : 'socios_cambiar_relleno',
+              card.publicada ? { p_usuario: card.id, p_cambio: change } : { p_tarjeta: card.id, p_cambio: change });
           } catch (error) {
             showError(error);
             remove.disabled = card.llenos === 0;
             add.disabled = card.llenos === card.total;
-            deleteCard.disabled = false;
+            if (deleteCard) deleteCard.disabled = false;
             return;
           }
           try {
             await loadCards();
+            if (card.publicada) await renderSelectedCard();
             clearStatus();
           } catch (error) {
             console.error(error);
@@ -131,7 +158,7 @@
           }
         });
       }
-      deleteCard.addEventListener('click', async () => {
+      if (deleteCard) deleteCard.addEventListener('click', async () => {
         if (!window.confirm(`¿Eliminar la tarjeta "${card.titulo}" de ${person}? Se perderán sus sellos; su cuenta no se eliminará.`)) return;
         remove.disabled = add.disabled = deleteCard.disabled = true;
         try {
@@ -151,10 +178,30 @@
           showStatus('La tarjeta se eliminó, pero no se pudo actualizar la lista. Recarga la página.', true);
         }
       });
-      actions.append(remove, add, deleteCard);
+      actions.append(remove, add);
+      if (deleteCard) actions.append(deleteCard);
       node.append(actions);
     }
     return node;
+  }
+
+  function renderPartnerCards() {
+    const container = document.getElementById('cards');
+    const query = document.getElementById('client-search').value.replace(/\D/g, '');
+    const completedOnly = document.getElementById('client-filter').value === 'completed';
+    const filteredCards = partnerCards.filter(card =>
+      card.llenos > 0 &&
+      (!query || String(card.telefono || '').replace(/\D/g, '').includes(query)) &&
+      (!completedOnly || card.llenos === card.total)
+    );
+    container.replaceChildren();
+    if (!filteredCards.length) {
+      container.append(element('p', completedOnly
+        ? 'No hay clientes completados que coincidan en esta lista.'
+        : 'No hay clientes con sellos que coincidan en esta lista.', 'empty-cards'));
+      return;
+    }
+    for (const card of filteredCards) container.append(renderCard(card, true));
   }
 
   function renderPreview() {
@@ -169,41 +216,66 @@
     card.append(element('p', 'Vista previa del diseño', 'preview-note'));
     const stamps = element('div', undefined, 'stamps');
     stamps.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 6; i++) stamps.append(element('span', i < 2 ? '✓' : '', `stamp${i < 2 ? ' filled' : ''}`));
+    const total = Number(document.getElementById('total').value);
+    if (Number.isInteger(total) && total >= 1 && total <= 100) {
+      for (let i = 0; i < total; i++) stamps.append(element('span', '', 'stamp'));
+    }
     card.append(stamps);
     preview.replaceChildren(card);
   }
 
   async function loadCards(hydrateDesign = false) {
-    const cards = await rpc(page === 'socio' ? 'socios_tarjetas_creadas' : 'socios_mis_tarjetas');
+    const [cards, published, clients] = await Promise.all([
+      page === 'socio' ? loadPartnerCards('socios_tarjetas_creadas', true) : rpc('socios_mis_tarjetas'),
+      rpc('socios_publicaciones_visibles'),
+      page === 'socio' ? loadPartnerCards('socios_clientes_publicados') : Promise.resolve([])
+    ]);
     if (page === 'socio') {
-      template = cards.find(isOwnTemplate) || null;
-      if (hydrateDesign && template) {
-        document.getElementById('title').value = template.titulo.slice(templatePrefix().length);
-        document.getElementById('color').value = template.color;
-        document.getElementById('image').value = template.imagen_url || '';
+      publication = published.find(card => card.id === currentUser.id) || null;
+      document.getElementById('delete-publication').disabled = !publication;
+      const oldTemplate = cards.find(isOwnTemplate);
+      if (hydrateDesign && (publication || oldTemplate)) {
+        const design = publication || oldTemplate;
+        document.getElementById('title').value = publication ? design.titulo : design.titulo.slice(templatePrefix().length);
+        document.getElementById('color').value = design.color;
+        document.getElementById('image').value = design.imagen_url || '';
+        if (publication) document.getElementById('total').value = publication.total;
       }
       renderPreview();
     }
     const visibleCards = cards.filter(card => !isOwnTemplate(card));
     const container = document.getElementById('cards');
-    container.replaceChildren();
     if (page === 'usuario') {
+      visibleCards.push(...published);
+      container.replaceChildren();
       document.getElementById('cards-count').textContent = `${visibleCards.length} ${visibleCards.length === 1 ? 'tarjeta' : 'tarjetas'}`;
-    }
-    if (!visibleCards.length) {
-      if (page === 'socio') {
-        container.append(element('p', 'Aún no has asignado tarjetas a tus clientes.', 'empty-cards'));
-      } else {
+      if (!visibleCards.length) {
         const empty = element('div', undefined, 'reward-empty');
         const icon = element('span', undefined, 'reward-empty-icon');
         icon.setAttribute('aria-hidden', 'true');
         icon.append(element('i', undefined, 'fas fa-stamp'));
-        empty.append(icon, element('h3', 'Aún no tienes tarjetas'), element('p', 'Cuando un socio te asigne una tarjeta, aparecerá aquí.'));
+        empty.append(icon, element('h3', 'Aún no tienes tarjetas'), element('p', 'Las tarjetas publicadas por los socios aparecerán aquí.'));
         container.append(empty);
       }
+      for (const card of visibleCards) container.append(renderCard(card, false));
+      return;
     }
-    for (const card of visibleCards) container.append(renderCard(card, page === 'socio'));
+    partnerCards = visibleCards.concat(clients.map(card => ({ ...card, publicada: true })));
+    renderPartnerCards();
+  }
+
+  async function renderSelectedCard() {
+    const container = document.getElementById('selected-card');
+    container.replaceChildren();
+    if (!selectedUser) return;
+    const userId = selectedUser.id;
+    const result = await rpc('socios_tarjeta_cliente', { p_usuario: userId });
+    if (!selectedUser || selectedUser.id !== userId) return;
+    if (!result.length) {
+      container.append(element('p', 'Publica primero tu tarjeta para rellenar sellos.', 'empty-cards'));
+      return;
+    }
+    container.append(renderCard({ ...result[0], publicada: true }, true));
   }
 
   function setupSearch() {
@@ -213,16 +285,19 @@
     phone.addEventListener('input', () => {
       searchVersion++;
       selectedUser = null;
-      selected.textContent = 'Busca un usuario por su número.';
+      document.getElementById('selected-card').replaceChildren();
+      document.getElementById('selected-user').textContent = 'Busca un usuario por su número.';
     });
     search.addEventListener('click', async () => {
       const number = phone.value.trim();
       selectedUser = null;
+      document.getElementById('selected-card').replaceChildren();
+      document.getElementById('selected-user').textContent = 'Busca un usuario por su número.';
+      const version = ++searchVersion;
       if (!number) {
         selected.textContent = 'Introduce un número.';
         return;
       }
-      const version = ++searchVersion;
       search.disabled = true;
       selected.textContent = 'Buscando...';
       try {
@@ -238,6 +313,8 @@
         }
         selectedUser = users[0];
         selected.textContent = `Cliente seleccionado: ${selectedUser.full_name || 'Usuario'} · ${selectedUser.phone}`;
+        await renderSelectedCard();
+        if (version !== searchVersion) return;
         clearStatus();
       } catch (error) {
         if (version === searchVersion) {
@@ -279,15 +356,48 @@
   function setupSocio() {
     setupTabs();
     setupSearch();
+    document.getElementById('client-search').addEventListener('input', renderPartnerCards);
+    document.getElementById('client-filter').addEventListener('change', renderPartnerCards);
     const designForm = document.getElementById('card-form');
-    const assignForm = document.getElementById('assign-form');
     const title = document.getElementById('title');
     const color = document.getElementById('color');
     const image = document.getElementById('image');
-    const phone = document.getElementById('phone');
-    const search = document.getElementById('search');
-    title.maxLength = 80 - templatePrefix().length;
-    [title, color, image].forEach(input => input.addEventListener('input', renderPreview));
+    const totalInput = document.getElementById('total');
+    const deleteButton = document.getElementById('delete-publication');
+    const publishButton = designForm.querySelector('button[type="submit"]');
+    title.maxLength = 80;
+    [title, color, image, totalInput].forEach(input => input.addEventListener('input', renderPreview));
+
+    deleteButton.addEventListener('click', async () => {
+      if (!publication) return;
+      if (!window.confirm(`¿Eliminar la tarjeta publicada "${publication.titulo}" para todos los usuarios? Se perderán todos sus sellos, incluso los completados. Las tarjetas asignadas anteriormente no se eliminarán. Esta acción no se puede deshacer.`)) return;
+      deleteButton.disabled = publishButton.disabled = true;
+      try {
+        await rpc('socios_eliminar_publicacion');
+      } catch (error) {
+        console.error(error);
+        showStatus('No se pudo confirmar la eliminación. Recarga el panel para comprobar el estado de la tarjeta.', true);
+        return;
+      }
+      publication = null;
+      selectedUser = null;
+      searchVersion++;
+      document.getElementById('phone').value = '';
+      document.getElementById('selected-user').textContent = 'Busca un usuario por su número.';
+      document.getElementById('selected-card').replaceChildren();
+      partnerCards = partnerCards.filter(card => !card.publicada);
+      renderPartnerCards();
+      designForm.reset();
+      renderPreview();
+      try {
+        await loadCards();
+        showStatus('Tarjeta publicada y sellos eliminados para todos los usuarios.');
+        publishButton.disabled = false;
+      } catch (error) {
+        console.error(error);
+        showStatus('La tarjeta se eliminó, pero no se pudo actualizar el panel. Recarga la página.', true);
+      }
+    });
 
     designForm.addEventListener('submit', async event => {
       event.preventDefault();
@@ -297,6 +407,11 @@
         return;
       }
       const imageUrl = image.value.trim();
+      const total = Number(totalInput.value);
+      if (!Number.isInteger(total) || total < 1 || total > 100) {
+        showStatus('Elige entre 1 y 100 círculos.', true);
+        return;
+      }
       if (imageUrl) {
         try {
           if (new URL(imageUrl).protocol !== 'https:') throw new Error('La imagen debe usar HTTPS.');
@@ -307,65 +422,26 @@
       }
       const button = designForm.querySelector('button[type="submit"]');
       button.disabled = true;
+      deleteButton.disabled = true;
       try {
-        await rpc('socios_crear_tarjeta', {
-          p_usuario: currentUser.id, p_titulo: templatePrefix() + name,
-          p_color: color.value, p_imagen_url: imageUrl || null, p_total: 1
+        await rpc('socios_publicar_tarjeta', {
+          p_titulo: name, p_color: color.value, p_imagen_url: imageUrl || null, p_total: total
         });
       } catch (error) {
         showError(error);
         button.disabled = false;
+        deleteButton.disabled = !publication;
         return;
       }
       try {
         await loadCards(true);
-        showStatus('Diseño guardado. Ya puedes asignarlo a tus clientes.');
-        button.disabled = false;
+        if (selectedUser) await renderSelectedCard();
+        showStatus('Tarjeta publicada para todos los usuarios.');
       } catch (error) {
         console.error(error);
-        showStatus('El diseño se guardó, pero no se pudo actualizar el panel. Recarga la página.', true);
-      }
-    });
-
-    assignForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!template) {
-        showStatus('Guarda primero el diseño de tu tarjeta.', true);
-        return;
-      }
-      if (!selectedUser) {
-        showStatus('Busca y selecciona un cliente antes de asignar la tarjeta.', true);
-        return;
-      }
-      const total = Number(document.getElementById('total').value);
-      if (!Number.isInteger(total) || total < 1 || total > 100) {
-        showStatus('Elige entre 1 y 100 círculos.', true);
-        return;
-      }
-      const button = assignForm.querySelector('button[type="submit"]');
-      button.disabled = phone.disabled = search.disabled = true;
-      try {
-        await rpc('socios_crear_tarjeta', {
-          p_usuario: selectedUser.id, p_titulo: template.titulo.slice(templatePrefix().length),
-          p_color: template.color, p_imagen_url: template.imagen_url, p_total: total
-        });
-      } catch (error) {
-        showError(error);
-        button.disabled = phone.disabled = search.disabled = false;
-        return;
-      }
-      selectedUser = null;
-      phone.value = '';
-      document.getElementById('selected-user').textContent = 'Busca un usuario por su número.';
-      try {
-        await loadCards();
-        showStatus('Tarjeta asignada al cliente correctamente.');
-        button.disabled = false;
-      } catch (error) {
-        console.error(error);
-        showStatus('La tarjeta se asignó, pero no se pudo actualizar la lista. Recarga la página.', true);
+        showStatus('La tarjeta se publicó, pero no se pudo actualizar el panel. Recarga la página.', true);
       } finally {
-        phone.disabled = search.disabled = false;
+        button.disabled = false;
       }
     });
   }

@@ -16,7 +16,7 @@
     <div id="content" class="hidden">
       <nav class="partner-nav" role="tablist" aria-label="Secciones del panel">
         <button id="design-tab" type="button" role="tab" aria-selected="true" aria-controls="design-section"><i class="fas fa-palette" aria-hidden="true"></i> Mi diseño</button>
-        <button id="assign-tab" type="button" role="tab" aria-selected="false" aria-controls="assign-section" tabindex="-1"><i class="fas fa-user-plus" aria-hidden="true"></i> Asignar</button>
+        <button id="fill-tab" type="button" role="tab" aria-selected="false" aria-controls="fill-section" tabindex="-1"><i class="fas fa-stamp" aria-hidden="true"></i> Rellenar</button>
         <button id="clients-tab" type="button" role="tab" aria-selected="false" aria-controls="clients-section" tabindex="-1"><i class="fas fa-users" aria-hidden="true"></i> Clientes</button>
       </nav>
       <section id="design-section" class="panel partner-panel" role="tabpanel" aria-labelledby="design-tab" tabindex="0">
@@ -26,21 +26,29 @@
           <div class="field"><label for="title">Nombre de tu tarjeta</label><input id="title" maxlength="40" required placeholder="Ej. Café de la casa"></div>
           <div class="field"><label for="color">Color de fondo</label><div class="color-field"><input id="color" type="color" value="#6d28d9" aria-label="Color de fondo"><span>Elige un color para tu negocio</span></div></div>
           <div class="field"><label for="image">Imagen de fondo <span class="optional">· opcional</span></label><input id="image" type="url" maxlength="1000" placeholder="https://..."><small>Utiliza un enlace HTTPS a tu imagen.</small></div>
-          <button class="primary-button" type="submit"><i class="fas fa-check" aria-hidden="true"></i> Guardar diseño</button>
-          <p class="form-hint">Los cambios se aplican a las próximas asignaciones; las tarjetas entregadas conservan su diseño.</p>
+          <div class="field"><label for="total">Círculos para completar</label><input id="total" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" required><small>Elige entre 1 y 100 círculos para tu tarjeta.</small></div>
+          <button class="primary-button" type="submit"><i class="fas fa-check" aria-hidden="true"></i> Publicar tarjeta</button>
+          <p class="form-hint">Aparecerá en Mis sellos para todos los usuarios. Las tarjetas anteriores conservan su diseño y sus sellos.</p>
         </form>
+        <button id="delete-publication" class="delete-publication-button" type="button" disabled><i class="fas fa-trash" aria-hidden="true"></i> Eliminar tarjeta publicada</button>
+        <p class="form-hint">Se eliminará para todos los usuarios junto con sus sellos. Las tarjetas asignadas antes no se eliminarán. Esta acción no se puede deshacer.</p>
       </section>
-      <section id="assign-section" class="panel partner-panel hidden" role="tabpanel" aria-labelledby="assign-tab" tabindex="0">
-        <div class="section-heading"><span class="section-icon pink"><i class="fas fa-user-plus" aria-hidden="true"></i></span><div><h2>Asignar a un cliente</h2><p>Busca su número y elige cuántos círculos deberá completar.</p></div></div>
+      <section id="fill-section" class="panel partner-panel hidden" role="tabpanel" aria-labelledby="fill-tab" tabindex="0">
+        <div class="section-heading"><span class="section-icon pink"><i class="fas fa-stamp" aria-hidden="true"></i></span><div><h2>Rellenar sellos</h2><p>Busca al cliente por su número para actualizar su tarjeta publicada.</p></div></div>
         <div class="search-row"><div class="field"><label for="phone">Número del cliente</label><input id="phone" type="tel" autocomplete="off" placeholder="Número registrado"></div><button id="search" class="search-button" type="button"><i class="fas fa-search" aria-hidden="true"></i> Buscar</button></div>
         <p id="selected-user" class="selection-hint" aria-live="polite">Busca un usuario por su número.</p>
-        <form id="assign-form">
-          <div class="field"><label for="total">Círculos para completar</label><input id="total" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" required><small>Elige entre 1 y 100 círculos para este cliente.</small></div>
-          <button class="primary-button" type="submit"><i class="fas fa-id-card" aria-hidden="true"></i> Asignar tarjeta</button>
-        </form>
+        <div id="selected-card"></div>
       </section>
       <section id="clients-section" class="panel partner-panel hidden" role="tabpanel" aria-labelledby="clients-tab" tabindex="0">
-        <div class="section-heading"><span class="section-icon blue"><i class="fas fa-users" aria-hidden="true"></i></span><div><h2>Mis clientes</h2><p>Consulta sus tarjetas, actualiza sus sellos o elimina una asignación.</p></div></div>
+        <div class="section-heading"><span class="section-icon blue"><i class="fas fa-users" aria-hidden="true"></i></span><div><h2>Mis clientes</h2><p>Consulta los clientes con al menos un sello.</p></div></div>
+        <div class="field client-search-field">
+          <label for="client-search">Buscar cliente por número</label>
+          <input id="client-search" type="tel" inputmode="numeric" autocomplete="off" placeholder="Número registrado">
+        </div>
+        <div class="client-list-heading">
+          <h3>Clientes con sellos</h3>
+          <div class="client-filter"><label for="client-filter">Mostrar</label><select id="client-filter"><option value="all">Todos</option><option value="completed">Completados</option></select></div>
+        </div>
         <div id="cards" class="grid"></div>
       </section>
     </div>

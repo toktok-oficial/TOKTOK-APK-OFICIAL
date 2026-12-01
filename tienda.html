@@ -866,6 +866,24 @@
         .cart-controls { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
         .cart-controls button { border: 0; border-radius: 6px; background: #fff1bd; padding: 4px 9px; color: #3a2a00; }
         .cart-total { font-weight: 800; text-align: right; padding: 12px 0; color: var(--accent); font-size: 18px; }
+        .delivery-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 12px; }
+        .delivery-option { padding:10px; border:2px solid #d9c8ea; border-radius:12px; background:#fff; color:#4a145a; font-weight:700; cursor:pointer; }
+        .delivery-option[aria-pressed="true"] { border-color:#6d28d9; background:#f2eafb; }
+        .delivery-option.express { border-color:#86cfa1; color:#166534; background:#f0fdf4; }
+        .delivery-option.express[aria-pressed="true"] { background:#15803d; border-color:#15803d; color:#fff; }
+        .delivery-option small { display:block; font-weight:400; margin-top:4px; }
+        .cart-breakdown { font-size:13px; text-align:right; color:#526071; }
+        .delivery-clock { padding:14px; border:1px solid #eadcf1; border-radius:14px; background:#fff; }
+        .delivery-clock-title { display:flex; align-items:center; gap:8px; margin-bottom:10px; color:#562c6c; font-weight:700; font-size:13px; }
+        .delivery-clock-title i { color:#9b50a9; }
+        .delivery-hours { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; border:0; padding:0; margin:0; }
+        .delivery-hours input { position:absolute; opacity:0; width:1px; height:1px; }
+        .delivery-hours label { display:block; padding:9px 2px; border:1px solid #eadff0; border-radius:10px; background:#faf7fc; color:#624a6e; text-align:center; font-size:11px; font-weight:700; cursor:pointer; }
+        .delivery-hours input:checked + label { background:#6f2b82; border-color:#6f2b82; color:#fff; }
+        .delivery-hours input:focus-visible + label { outline:3px solid #cba7d9; outline-offset:2px; }
+        .delivery-minutes { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; color:#624a6e; font-size:12px; font-weight:700; }
+        .delivery-minutes select { width:auto; min-width:90px; padding:8px 30px 8px 10px; border:1px solid #eadff0; border-radius:9px; background:#faf7fc; color:#562c6c; font:inherit; }
+        .delivery-clock-hint { display:block; margin-top:9px; color:#85748d; font-size:11px; }
 
         @media (max-width: 480px) {
             .shop-perks { display: none; }
@@ -990,6 +1008,10 @@
                     <i class="fas fa-truck text-purple-600"></i>
                     Información de entrega
                 </div>
+                <div class="delivery-options" aria-label="Tipo de entrega">
+                    <button id="delivery-normal" class="delivery-option" type="button" aria-pressed="true">Entrega normal · Bs 9<small>Entrega mañana</small></button>
+                    <button id="delivery-express" class="delivery-option express" type="button" aria-pressed="false"><i class="fas fa-bolt"></i> Entrega exprés · Bs 15<small>Entrega al instante</small></button>
+                </div>
                 
                 <button id="open-map-btn" class="map-btn">
                     <i class="fas fa-map-marked-alt"></i>
@@ -1016,25 +1038,27 @@
                            maxlength="255">
                 </div>
                 
-                <div class="mb-3">
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Hora de entrega *</label>
-                    <div class="time-selector">
-                        <div class="time-option" data-time="09:00-12:00">
-                            <span class="time-label">Mañana</span>
-                            <span class="time-value">9:00 - 12:00</span>
-                        </div>
-                        <div class="time-option" data-time="12:00-15:00">
-                            <span class="time-label">Mediodía</span>
-                            <span class="time-value">12:00 - 15:00</span>
-                        </div>
-                        <div class="time-option" data-time="15:00-18:00">
-                            <span class="time-label">Tarde</span>
-                            <span class="time-value">15:00 - 18:00</span>
-                        </div>
-                        <div class="time-option" data-time="18:00-21:00">
-                            <span class="time-label">Noche</span>
-                            <span class="time-value">18:00 - 21:00</span>
-                        </div>
+                <div class="mb-3" id="delivery-time-section">
+                    <div class="delivery-clock">
+                        <div class="delivery-clock-title"><i class="fas fa-clock" aria-hidden="true"></i> Elige la hora para mañana (<span id="tomorrow-date"></span>)</div>
+                        <fieldset class="delivery-hours" aria-label="Hora de entrega" aria-describedby="delivery-time-hint">
+                            <input type="radio" name="delivery-hour" id="hour-08" value="08"><label for="hour-08">8 AM</label>
+                            <input type="radio" name="delivery-hour" id="hour-09" value="09"><label for="hour-09">9 AM</label>
+                            <input type="radio" name="delivery-hour" id="hour-10" value="10"><label for="hour-10">10 AM</label>
+                            <input type="radio" name="delivery-hour" id="hour-11" value="11"><label for="hour-11">11 AM</label>
+                            <input type="radio" name="delivery-hour" id="hour-12" value="12"><label for="hour-12">12 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-13" value="13"><label for="hour-13">1 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-14" value="14"><label for="hour-14">2 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-15" value="15"><label for="hour-15">3 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-16" value="16"><label for="hour-16">4 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-17" value="17"><label for="hour-17">5 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-18" value="18"><label for="hour-18">6 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-19" value="19"><label for="hour-19">7 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-20" value="20"><label for="hour-20">8 PM</label>
+                            <input type="radio" name="delivery-hour" id="hour-21" value="21"><label for="hour-21">9 PM</label>
+                        </fieldset>
+                        <div class="delivery-minutes"><label for="delivery-minute">Minutos</label><select id="delivery-minute" aria-describedby="delivery-time-hint"></select></div>
+                        <small id="delivery-time-hint" class="delivery-clock-hint">Disponible de 8:00 a. m. a 9:00 p. m.</small>
                     </div>
                 </div>
                 
@@ -1191,7 +1215,7 @@
         let currentBalance = 0;
         let currentProduct = null;
         let selectedQuantity = 1;
-        let selectedDeliveryTime = null;
+        let deliveryMode = 'normal';
         let currentInvoiceData = null;
         let products = [];
         let currentCategory = 'all';
@@ -1201,6 +1225,7 @@
         let cartProducts = [];
         let orderId = null;
         let orderPending = false;
+        let pendingPayload = null;
 
         // Variables para el mapa
         let fullscreenMap = null;
@@ -1218,6 +1243,30 @@
 
         const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+        function tomorrowDate() {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'America/La_Paz', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(new Date());
+            const part = name => Number(parts.find(item => item.type === name).value);
+            return new Date(Date.UTC(part('year'), part('month') - 1, part('day') + 1)).toISOString().slice(0, 10);
+        }
+
+        function selectedDeliveryTime() {
+            const hour = document.querySelector('input[name="delivery-hour"]:checked');
+            const minute = document.getElementById('delivery-minute').value;
+            if (!hour || !/^(0[8-9]|1[0-9]|2[01])$/.test(hour.value)
+                || !/^[0-5][0-9]$/.test(minute) || (hour.value === '21' && minute !== '00')) return '';
+            return `${hour.value}:${minute}`;
+        }
+
+        function updateDeliveryUI() {
+            document.getElementById('delivery-normal').setAttribute('aria-pressed', String(deliveryMode === 'normal'));
+            document.getElementById('delivery-express').setAttribute('aria-pressed', String(deliveryMode === 'express'));
+            document.getElementById('delivery-time-section').classList.toggle('hidden', deliveryMode !== 'normal');
+            document.getElementById('tomorrow-date').textContent = tomorrowDate().split('-').reverse().join('/');
+            renderCart();
+        }
 
         const showToast = (message, type = 'success') => {
             document.querySelectorAll('.toast').forEach(el => el.remove());
@@ -1668,8 +1717,8 @@
             });
             const hasLocation = selectedLocationCoords !== null;
             const hasAddress = deliveryAddress.length > 3;
-            const hasDeliveryTime = selectedDeliveryTime !== null;
-            const totalPrice = cartTotal();
+            const hasDeliveryTime = deliveryMode === 'express' || !!selectedDeliveryTime();
+            const totalPrice = cartTotalWithDelivery();
             const hasBalance = Number.isFinite(currentBalance) && currentBalance >= totalPrice;
             if (!cart.length) {
                 buyBtn.disabled = true;
@@ -1677,8 +1726,8 @@
                 return;
             }
             if (orderPending) {
-                buyBtn.disabled = !hasLocation || !hasAddress || !hasDeliveryTime;
-                buyBtn.textContent = buyBtn.disabled ? 'Completa los datos para verificar el pedido' : 'Verificar pedido pendiente';
+                buyBtn.disabled = false;
+                buyBtn.textContent = 'Verificar pedido pendiente';
                 return;
             }
 
@@ -1691,7 +1740,7 @@
             } else if (!hasAddress) {
                 buyBtn.innerHTML = '<i class="fas fa-home mr-2"></i>Ingresa dirección';
             } else if (!hasDeliveryTime) {
-                buyBtn.innerHTML = '<i class="fas fa-clock mr-2"></i>Selecciona hora';
+                buyBtn.innerHTML = '<i class="fas fa-clock mr-2"></i>Selecciona una hora de 8:00 a 21:00';
             } else if (!hasBalance) {
                 buyBtn.innerHTML = '<i class="fas fa-wallet mr-2"></i>Saldo insuficiente';
             } else {
@@ -1704,9 +1753,11 @@
             const product = cartProducts.find(p => p.id === item.id);
             return total + (product ? Math.round(Number(product.price) * 100) * item.quantity : 0);
         }, 0) / 100;
+        const shippingFee = () => cart.length ? (deliveryMode === 'express' ? 15 : 9) : 0;
+        const cartTotalWithDelivery = () => cartTotal() + shippingFee();
 
         function saveCart() {
-            localStorage.setItem(cartKey(), JSON.stringify({ cart, orderId, orderPending }));
+            localStorage.setItem(cartKey(), JSON.stringify({ cart, orderId, orderPending, pendingPayload }));
         }
 
         function loadCart() {
@@ -1720,6 +1771,7 @@
             cart = state.cart;
             orderId = state.orderId || null;
             orderPending = state.orderPending === true && !!orderId;
+            pendingPayload = orderPending && state.pendingPayload ? state.pendingPayload : null;
         }
 
         async function refreshCart() {
@@ -1748,7 +1800,9 @@
                         <button type="button" data-cart-action="remove" data-id="${escapeHtml(item.id)}" ${orderPending ? 'disabled' : ''} aria-label="Eliminar producto"><i class="fas fa-trash"></i></button>
                     </div></div>`;
             }).join('') : '<p class="text-gray-500">Tu carrito está vacío.</p>';
-            document.getElementById('cart-total').textContent = `Total: ${formatCurrency(cartTotal())}`;
+            document.getElementById('cart-total').innerHTML = orderPending
+                ? 'Pedido pendiente de verificación'
+                : `<div class="cart-breakdown">Productos: ${formatCurrency(cartTotal())}<br>Envío: ${formatCurrency(shippingFee())}</div>Total: ${formatCurrency(cartTotalWithDelivery())}`;
             updateBuyButton();
         }
 
@@ -1811,7 +1865,7 @@
                 const message =
                     `🛒 *NUEVA COMPRA - TokTok Shop*\n\n` +
                     `👤 *Cliente:* ${user}\n` +
-                    `🆔 *ID Compra:* \`${purchaseData.transaction.id}\`\n` +
+                    `🆔 *ID Compra:* \`${purchaseData.transaction.metadata.store_order_id || purchaseData.transaction.id}\`\n` +
                     `📦 *Productos:*\n${itemsList}\n\n` +
                     `💰 *Total:* ${formatCurrency(purchaseData.total_price)}\n` +
                     `📍 *Dirección:* ${purchaseData.delivery_address || 'No especificada'}\n` +
@@ -1849,7 +1903,7 @@
                 return;
             }
 
-            const invoiceId = purchaseData.transaction.id;
+            const invoiceId = purchaseData.transaction.metadata.store_order_id || purchaseData.transaction.id;
 
             let gmapsLinkHtml = '';
             if (purchaseData.coordinates) {
@@ -2051,27 +2105,49 @@
 
             try {
                 if (!cart.length) throw new Error('Tu carrito está vacío');
-                const deliveryAddress = document.getElementById('delivery-address').value.trim();
-                const notes = document.getElementById('delivery-notes').value.trim();
-                if (deliveryAddress.length <= 3 || !selectedDeliveryTime || !selectedLocationCoords) {
-                    throw new Error('Completa la dirección, ubicación y hora de entrega');
+                if (!orderPending) {
+                    const deliveryAddress = document.getElementById('delivery-address').value.trim();
+                    const deliveryTime = selectedDeliveryTime();
+                    if (deliveryAddress.length <= 3 || !selectedLocationCoords) {
+                        throw new Error('Completa la dirección y ubicación de entrega');
+                    }
+                    if (deliveryMode === 'normal' && !deliveryTime) {
+                        throw new Error('Elige una hora entre las 8:00 a. m. y las 9:00 p. m.');
+                    }
+                    orderId = crypto.randomUUID();
+                    pendingPayload = {
+                        p_order_id: orderId,
+                        p_items: cart.map(item => ({ product_id: item.id, quantity: item.quantity })),
+                        p_expected_total: cartTotalWithDelivery(),
+                        p_delivery: {
+                            address: deliveryAddress,
+                            time: deliveryMode === 'normal' ? deliveryTime : 'Entrega exprés al instante',
+                            date: deliveryMode === 'normal' ? tomorrowDate() : null,
+                            mode: deliveryMode,
+                            coordinates: `${selectedLocationCoords[0].toFixed(6)}, ${selectedLocationCoords[1].toFixed(6)}`,
+                            notes: document.getElementById('delivery-notes').value.trim()
+                        }
+                    };
+                    orderPending = true;
+                    try {
+                        saveCart();
+                    } catch (storageError) {
+                        orderPending = false;
+                        orderId = null;
+                        pendingPayload = null;
+                        throw storageError;
+                    }
                 }
-                const selectedTimeOption = document.querySelector('.time-option.selected');
-                const deliveryTimeText = `${selectedTimeOption.querySelector('.time-label').textContent} (${selectedTimeOption.querySelector('.time-value').textContent})`;
-                const coordinates = `${selectedLocationCoords[0].toFixed(6)}, ${selectedLocationCoords[1].toFixed(6)}`;
-                if (!orderId) orderId = crypto.randomUUID();
-                orderPending = true;
-                saveCart();
-                const { data: transaction, error } = await window.supabase.rpc('checkout_store', {
-                    p_order_id: orderId,
-                    p_items: cart.map(item => ({ product_id: item.id, quantity: item.quantity })),
-                    p_expected_total: cartTotal(),
-                    p_delivery: { address: deliveryAddress, time: deliveryTimeText, coordinates, notes }
-                });
+                // Los pedidos pendientes anteriores a esta versión solo se consultan por su ID.
+                const payload = pendingPayload || {
+                    p_order_id: orderId, p_items: [], p_expected_total: 0, p_delivery: {}
+                };
+                const { data: transaction, error } = await window.supabase.rpc('checkout_store', payload);
                 if (error) {
                     if (/^[0-9A-Z]{5}$/.test(error.code || '')) {
                         orderPending = false;
                         orderId = null;
+                        pendingPayload = null;
                         try {
                             saveCart();
                         } catch (storageError) {
@@ -2086,6 +2162,7 @@
                 cartProducts = [];
                 orderPending = false;
                 orderId = null;
+                pendingPayload = null;
                 try {
                     saveCart();
                 } catch (storageError) {
@@ -2158,15 +2235,17 @@
                 console.error('Error preparando compra:', error);
                 return showToast('No se pudo comprobar el carrito y el saldo.', 'error');
             }
+            if (orderPending) {
+                document.getElementById('confirmation-text').textContent =
+                    'Se verificará el pedido anterior con su identificador original. Si ya fue procesado, se mostrará su comprobante.';
+                openModal('confirmation-modal');
+                return;
+            }
             const deliveryAddress = document.getElementById('delivery-address').value.trim();
             const notes = document.getElementById('delivery-notes').value.trim();
-            let deliveryTimeText = '';
-            const selectedTimeOption = document.querySelector('.time-option.selected');
-            if (selectedTimeOption) {
-                const timeLabel = selectedTimeOption.querySelector('.time-label').textContent;
-                const timeValue = selectedTimeOption.querySelector('.time-value').textContent;
-                deliveryTimeText = `${timeLabel} (${timeValue})`;
-            }
+            const deliveryTimeText = deliveryMode === 'express'
+                ? 'Entrega exprés al instante'
+                : `Mañana ${tomorrowDate().split('-').reverse().join('/')} a las ${selectedDeliveryTime()}`;
 
             const coordinates = selectedLocationCoords ?
                 `${selectedLocationCoords[0].toFixed(6)}, ${selectedLocationCoords[1].toFixed(6)}` :
@@ -2183,12 +2262,13 @@
 
             document.getElementById('confirmation-text').innerHTML = `
                 <div class="bg-gray-50 p-2 rounded-lg mb-2 text-sm">
-                    ${orderPending ? '<strong>Verificando el pedido anterior. Se mostrará el comprobante original si ya fue procesado.</strong><br>' : ''}
                     ${cart.map(item => {
                         const product = cartProducts.find(p => p.id === item.id);
                         return `<strong>${escapeHtml(product ? product.name : 'Producto no disponible')}</strong> × ${item.quantity}`;
                     }).join('<br>')}<br>
-                    Total: <strong class="text-purple-600">${formatCurrency(cartTotal())}</strong>
+                    Productos: ${formatCurrency(cartTotal())}<br>
+                    Envío: ${formatCurrency(shippingFee())}<br>
+                    Total: <strong class="text-purple-600">${formatCurrency(cartTotalWithDelivery())}</strong>
                 </div>
                 <div class="text-xs">
                     <div class="mb-1"><strong>Dirección:</strong><br>${escapeHtml(deliveryAddress)}</div>
@@ -2312,16 +2392,29 @@
                     }
                 });
 
-                document.querySelectorAll('.time-option').forEach(option => {
-                    option.addEventListener('click', () => {
-                        document.querySelectorAll('.time-option').forEach(opt => {
-                            opt.classList.remove('selected');
-                        });
-                        option.classList.add('selected');
-                        selectedDeliveryTime = option.dataset.time;
-                        updateBuyButton();
-                    });
+                document.getElementById('delivery-normal').addEventListener('click', () => {
+                    deliveryMode = 'normal';
+                    updateDeliveryUI();
                 });
+                document.getElementById('delivery-express').addEventListener('click', () => {
+                    deliveryMode = 'express';
+                    updateDeliveryUI();
+                });
+                const minuteSelect = document.getElementById('delivery-minute');
+                for (let minute = 0; minute < 60; minute++) {
+                    const option = document.createElement('option');
+                    option.value = String(minute).padStart(2, '0');
+                    option.textContent = option.value;
+                    minuteSelect.appendChild(option);
+                }
+                document.querySelector('.delivery-hours').addEventListener('change', () => {
+                    const atClosing = document.getElementById('hour-21').checked;
+                    if (atClosing) minuteSelect.value = '00';
+                    for (const option of minuteSelect.options) option.disabled = atClosing && option.value !== '00';
+                    updateBuyButton();
+                });
+                minuteSelect.addEventListener('change', updateBuyButton);
+                updateDeliveryUI();
 
                 document.getElementById('open-map-btn').addEventListener('click', openMapModal);
                 document.getElementById('close-map-modal').addEventListener('click', () => {

@@ -74,12 +74,21 @@ button.secondary:hover{background:#e6d9fc}
 .optional{font-weight:400;color:#9a8da2}.color-field{display:flex;align-items:center;gap:12px;color:#8c8092;font-size:13px}
 .color-field input[type=color]{width:54px;height:44px;flex:none;border-radius:10px;background:#fff}
 .primary-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;background:linear-gradient(120deg,#672878,#943fa5);box-shadow:0 7px 16px rgba(108,43,127,.2)}
+.delete-publication-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:20px;border:1px solid #efb8b8;background:#fff3f3;color:#aa2929}
+.delete-publication-button:hover:not(:disabled){background:#ffe5e5}
 .form-hint{margin:11px 0 0;color:#9a8da2;font-size:11px}
 .search-row{display:flex;align-items:end;gap:8px}.search-row .field{flex:1;min-width:0;margin:0}
 .search-button{min-height:48px;white-space:nowrap;background:#f2e8f7;color:#74368c}.search-button:hover{background:#e9d8f1}
 .selection-hint{margin:10px 0 17px;font-size:12px;color:#887b90;overflow-wrap:anywhere}
 .partner-page .stamp-card{min-width:0}.partner-page .card-actions button{min-height:42px;flex:1}
 .partner-page .card-actions{flex-wrap:wrap}
+.client-search-field{margin:0 0 16px}
+#selected-card:not(:empty){margin-bottom:18px}
+.client-list-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:18px 0 14px}
+.client-list-heading h3{margin:0;font-size:15px}
+.client-filter label{margin-bottom:4px;font-size:11px;color:#887b90}
+.client-filter select{min-height:40px;padding:8px 30px 8px 10px;border:1px solid #e9e1ed;border-radius:10px;background:#fbfafd;color:#4d3e56;font:inherit;font-size:13px}
+.client-filter select:focus-visible{outline:2px solid #d6b7e5;outline-offset:1px}
 .partner-page .card-actions .delete-card-btn{flex-basis:100%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff}
 .partner-page .card-actions .delete-card-btn:hover{background:rgba(255,255,255,.26)}
 .empty-cards{margin:0;padding:24px 12px;text-align:center;border:1px dashed #e6d9eb;border-radius:14px;color:#95849d;font-size:13px}
@@ -109,6 +118,13 @@ button.secondary:hover{background:#e6d9fc}
 .reward-progress-label strong{color:#fff}
 .reward-progress{height:6px;margin-top:10px;border-radius:10px;background:rgba(255,255,255,.25);overflow:hidden}
 .reward-progress-fill{display:block;height:100%;border-radius:inherit;background:#fff}
+.stamp-card.completed-card{box-shadow:inset 0 0 0 2px rgba(134,239,172,.75),0 10px 24px rgba(55,23,80,.15)}
+.completion-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:16px;padding:10px 12px;border:1px solid rgba(187,247,208,.65);border-radius:12px;background:rgba(20,83,45,.8);color:#fff;text-align:center}
+.completion-banner strong{font-size:20px;line-height:1.2}
+.completion-banner span{font-size:15px;font-weight:700;color:#dcfce7}
+.stamp-card.completed-card .stamp.filled{color:#15803d}
+.stamp-card.completed-card .card-actions button:not(.delete-card-btn){color:#166534}
+.stamp-card.completed-card .reward-badge{background:rgba(255,255,255,.2)}
 .reward-empty{padding:38px 22px;text-align:center;background:#fff;border:1px solid #eee6f2;border-radius:20px;color:#8f8298}
 .reward-empty-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 15px;background:#f5ebf8;border-radius:18px;color:#9e4fb2;font-size:23px}
 .reward-empty h3{margin:0 0 6px;color:#3c2946;font-size:16px}.reward-empty p{margin:0;font-size:13px}
