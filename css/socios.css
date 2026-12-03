@@ -139,3 +139,17 @@ html.tt-dark .rewards-page .rewards-count{background:#2f1c3b;color:#d9a8e6}
 html.tt-dark .rewards-page .reward-empty{background:#1f1328;border-color:#34223f;color:#a999b5}
 html.tt-dark .rewards-page .reward-empty-icon{background:#2f1c3b;color:#c77fd9}
 html.tt-dark .rewards-page .reward-empty h3{color:#f1e9f6}
+.partner-page .card-actions .deliver-prize-btn{flex-basis:100%;background:#ffd23f;color:#3a2a00;font-weight:800;border:0}
+.partner-page .card-actions .deliver-prize-btn:disabled{opacity:.6}
+.deliver-prize-btn svg{vertical-align:-3px;margin-right:4px}
+.app-dialog-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,8,30,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.app-dialog{background:#fff;color:#2b1838;border-radius:22px;max-width:360px;width:100%;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.app-dialog-icon{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff3c4;color:#b97a00;margin-bottom:10px}
+.app-dialog-icon.danger{background:#fee2e2;color:#b91c1c}
+.app-dialog h3{margin:0 0 8px;font-size:1.15rem}
+.app-dialog p{margin:0 0 18px;font-size:.95rem;line-height:1.4;color:#5b4a68}
+.app-dialog-actions{display:flex;gap:10px}
+.app-dialog-actions button{flex:1;min-height:44px;border:0;border-radius:14px;font-weight:700;font-size:.95rem;cursor:pointer}
+.app-dialog-cancel{background:#efe9f5;color:#4a145a}
+.app-dialog-ok{background:#ffd23f;color:#3a2a00}
+.app-dialog-ok.danger{background:#dc2626;color:#fff}

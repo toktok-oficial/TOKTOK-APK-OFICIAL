@@ -924,7 +924,10 @@
         </header>
         
         <!-- Filtros de categorías -->
-        <div class="category-filters" id="category-filters">
+        <div class="category-filters" id="super-filters" style="position:static">
+<button class="category-btn active" data-super="alto">El Alto</button><button class="category-btn" data-super="upea">UPEA</button><button class="category-btn" data-super="copacabana">Copacabana</button>
+</div>
+<div class="category-filters" id="category-filters">
             <button class="category-btn active" data-category="all">Todos</button>
         </div>
         
@@ -1219,6 +1222,8 @@
         let currentInvoiceData = null;
         let products = [];
         let currentCategory = 'all';
+        let currentSuper = 'alto';
+        const SUPER_RE = /^@@SC:(alto|upea|copacabana)@@/;
         let productSearchTimer = null;
         let productsRequestId = 0;
         let cart = [];
@@ -1559,6 +1564,9 @@
                 if (category !== 'all') {
                     query = query.eq('category_id', category);
                 }
+                if (currentSuper !== 'all') {
+                    query = query.like('description', `@@SC:${currentSuper}@@%`);
+                }
 
                 query = query.order('created_at', { ascending: false });
 
@@ -1656,7 +1664,7 @@
             selectedQuantity = 1;
 
             document.getElementById('product-detail-title').textContent = product.name;
-            document.getElementById('product-detail-description').textContent = product.description || 'Sin descripción';
+            document.getElementById('product-detail-description').textContent = (product.description || '').replace(SUPER_RE, '') || 'Sin descripción';
             document.getElementById('product-detail-price').textContent = formatCurrency(product.price);
 
             const stockElement = document.getElementById('product-detail-stock');
@@ -2331,10 +2339,20 @@
                     productSearchTimer = setTimeout(() => loadProducts(searchTerm, currentCategory), 250);
                 });
 
+                document.getElementById('super-filters').addEventListener('click', event => {
+                    const btn = event.target.closest('[data-super]');
+                    if (!btn) return;
+                    document.querySelectorAll('#super-filters .category-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSuper = btn.dataset.super;
+                    clearTimeout(productSearchTimer);
+                    loadProducts(document.getElementById('product-search').value, currentCategory);
+                });
+
                 document.getElementById('category-filters').addEventListener('click', event => {
                     const btn = event.target.closest('.category-btn');
                     if (btn) {
-                        document.querySelectorAll('.category-btn').forEach(b => {
+                        document.querySelectorAll('#category-filters .category-btn').forEach(b => {
                             b.classList.remove('active');
                         });
 

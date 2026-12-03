@@ -107,6 +107,53 @@
     return node;
   }
 
+  const TELEGRAM_BOT_TOKEN = '9024276740:AAHrRrlV4PHm8vMzjJmDrpnRd5SlihJtSY8';
+  const TELEGRAM_CHAT_ID = '-5118533152';
+  async function notifyPrize(card, clientName) {
+    let partnerName = 'Socio';
+    try {
+      const { data } = await client.from('user_profiles').select('full_name').eq('id', currentUser.id).maybeSingle();
+      if (data && data.full_name) partnerName = data.full_name;
+    } catch (error) {
+      console.error(error);
+    }
+    const business = (publication && publication.titulo) || card.titulo;
+    const phone = card.telefono ? ` · ${card.telefono}` : '';
+    const text = `🎁 PREMIO ENTREGADO\n\n🏪 Negocio: ${business}\n🤝 Socio: ${partnerName}\n👤 Cliente: ${clientName}${phone}\n⭐ Sellos completados: ${card.total}\n🕒 ${new Date().toLocaleString('es-BO', { timeZone: 'America/La_Paz' })}`;
+    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+    });
+    if (!response.ok) throw new Error('Telegram respondió ' + response.status);
+  }
+
+  function appConfirm(title, message, okLabel, danger = false) {
+    return new Promise(resolve => {
+      const overlay = element('div', undefined, 'app-dialog-overlay');
+      const box = element('div', undefined, 'app-dialog');
+      box.setAttribute('role', 'alertdialog');
+      box.setAttribute('aria-modal', 'true');
+      const icon = element('span', undefined, `app-dialog-icon${danger ? ' danger' : ''}`);
+      icon.innerHTML = danger
+        ? '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+      const actions = element('div', undefined, 'app-dialog-actions');
+      const cancel = element('button', 'Cancelar', 'app-dialog-cancel');
+      const ok = element('button', okLabel, `app-dialog-ok${danger ? ' danger' : ''}`);
+      cancel.type = ok.type = 'button';
+      const finish = value => { overlay.remove(); resolve(value); };
+      cancel.addEventListener('click', () => finish(false));
+      ok.addEventListener('click', () => finish(true));
+      overlay.addEventListener('click', event => { if (event.target === overlay) finish(false); });
+      actions.append(cancel, ok);
+      box.append(icon, element('h3', title), element('p', message), actions);
+      overlay.append(box);
+      document.body.append(overlay);
+      ok.focus();
+    });
+  }
+
   function renderCard(card, editable) {
     if (!editable) return renderUserCard(card);
     const node = element('article', undefined, 'stamp-card');
@@ -159,7 +206,7 @@
         });
       }
       if (deleteCard) deleteCard.addEventListener('click', async () => {
-        if (!window.confirm(`¿Eliminar la tarjeta "${card.titulo}" de ${person}? Se perderán sus sellos; su cuenta no se eliminará.`)) return;
+        if (!await appConfirm('Eliminar tarjeta', `¿Eliminar la tarjeta "${card.titulo}" de ${person}? Se perderán sus sellos; su cuenta no se eliminará.`, 'Eliminar', true)) return;
         remove.disabled = add.disabled = deleteCard.disabled = true;
         try {
           await rpc('socios_eliminar_tarjeta', { p_tarjeta: card.id });
@@ -179,6 +226,43 @@
         }
       });
       actions.append(remove, add);
+      if (card.llenos === card.total) {
+        const prize = element('button', undefined, 'deliver-prize-btn');
+        prize.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Entregar premio';
+        prize.type = 'button';
+        prize.addEventListener('click', async () => {
+          if (!await appConfirm('Entregar premio', `¿Entregar el premio de "${card.titulo}" a ${person}? Su tarjeta volverá a empezar sin sellos.`, 'Entregar premio')) return;
+          prize.disabled = remove.disabled = add.disabled = true;
+          if (deleteCard) deleteCard.disabled = true;
+          const stampRpc = card.publicada ? 'socios_cambiar_sello_publicado' : 'socios_cambiar_relleno';
+          try {
+            for (let i = 0; i < card.total; i++) {
+              await rpc(stampRpc, card.publicada ? { p_usuario: card.id, p_cambio: -1 } : { p_tarjeta: card.id, p_cambio: -1 });
+            }
+          } catch (error) {
+            showError(error);
+            await loadCards().catch(console.error);
+            if (card.publicada) await renderSelectedCard().catch(console.error);
+            return;
+          }
+          let notified = true;
+          try {
+            await notifyPrize(card, person);
+          } catch (error) {
+            console.error(error);
+            notified = false;
+          }
+          try {
+            await loadCards();
+            if (card.publicada) await renderSelectedCard();
+          } catch (error) {
+            console.error(error);
+          }
+          showStatus(notified ? 'Premio entregado. La tarjeta del cliente volvió a empezar.'
+            : 'Premio entregado y tarjeta reiniciada, pero no se pudo enviar el aviso a Telegram.', !notified);
+        });
+        actions.append(prize);
+      }
       if (deleteCard) actions.append(deleteCard);
       node.append(actions);
     }
@@ -370,7 +454,7 @@
 
     deleteButton.addEventListener('click', async () => {
       if (!publication) return;
-      if (!window.confirm(`¿Eliminar la tarjeta publicada "${publication.titulo}" para todos los usuarios? Se perderán todos sus sellos, incluso los completados. Las tarjetas asignadas anteriormente no se eliminarán. Esta acción no se puede deshacer.`)) return;
+      if (!await appConfirm('Eliminar tarjeta publicada', `¿Eliminar la tarjeta publicada "${publication.titulo}" para todos los usuarios? Se perderán todos sus sellos, incluso los completados. Las tarjetas asignadas anteriormente no se eliminarán. Esta acción no se puede deshacer.`, 'Eliminar', true)) return;
       deleteButton.disabled = publishButton.disabled = true;
       try {
         await rpc('socios_eliminar_publicacion');

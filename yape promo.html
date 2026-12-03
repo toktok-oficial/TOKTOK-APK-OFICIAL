@@ -591,12 +591,13 @@
   // - Si hay archivo: sendDocument con caption
   // - Si hay QR escaneado: sendMessage con el contenido leído
   // ============================================================
-  async function enviarTelegram(nombre, numero, archivoQR, textoQR) {
+  async function enviarTelegram(nombre, numero, archivoQR, textoQR, orden) {
     const API = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}`;
 
     let caption =
       `🎯 <b>NUEVA PARTICIPACIÓN YAPE</b>\n` +
       `━━━━━━━━━━━━━━━━━━━\n` +
+      (orden ? `🔢 <b>Participación N°:</b> ${escaparHTML(String(orden))}\n` : "") +
       `👤 <b>Usuario:</b> ${escaparHTML(nombre)}\n` +
       `📱 <b>Número YAPE:</b> <code>${escaparHTML(numero)}</code>`;
 
@@ -709,7 +710,7 @@
     if (pErr) throw pErr;
 
     try {
-      await enviarTelegram(nombre, numero, file, textoQR);
+      await enviarTelegram(nombre, numero, file, textoQR, part.orden);
     } catch (error) {
       const { error: borrarError } = await sb.from("yape_participaciones")
         .delete()
